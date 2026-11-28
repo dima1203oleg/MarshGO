@@ -1,0 +1,328 @@
+{
+  "auditHarness": "qoder-national-directed-matrix-independent-audit-v1",
+  "auditedAt": "2026-11-28T07:09:25.769Z",
+  "artifact": {
+    "expectedServerSha": "4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5",
+    "departureAt": "2026-11-28T12:00:00.000Z",
+    "startedAt": "2026-11-28T06:09:08.577Z",
+    "completedAt": "2026-11-28T06:32:27.916Z",
+    "originalHarnessAcceptance": "PASSED",
+    "bytes": 4216836,
+    "sha256": "9e43266e2242b4448d91087b0b1644d568b7737b15b32d363b17dc8c4708c117",
+    "sourceSha256": "859924e55625cc1c4b9ef88880335c4914ad2da0770645c08fb157dc2f745535"
+  },
+  "acceptance": {
+    "probeAcceptanceStatus": "PASSED",
+    "walkingPolicyAcceptanceStatus": "PASSED",
+    "geometryAcceptanceStatus": "PARTIAL",
+    "nationalCoverageAcceptanceStatus": "PARTIAL",
+    "releaseStatus": "NOT_RELEASED",
+    "acceptanceIssues": [
+      "PROVIDER_TRANSIT_GEOMETRY_INCOMPLETE",
+      "WALK_GEOMETRY_INCOMPLETE",
+      "NATIONAL_MODE_COVERAGE_INCOMPLETE",
+      "PARTIAL_OR_TRUNCATED_RESPONSES"
+    ]
+  },
+  "counts": {
+    "directedPairs": 600,
+    "nonempty": 235,
+    "walkOnly": 0,
+    "empty": 365,
+    "error": 0,
+    "journeys": 677,
+    "transitWitnesses": 677,
+    "transitLegs": 1282,
+    "transitLegsWithGeometry": 1280,
+    "transitLegsWithoutGeometry": 2,
+    "walkLegs": 1302,
+    "walkLegsWithGeometry": 27,
+    "walkLegsWithoutGeometry": 1275,
+    "walkLegsOver1000Meters": 423,
+    "maxWalkMeters": 11157,
+    "maxTotalWalkMeters": 14389,
+    "maxTransferWalkMeters": 372,
+    "unknownFareZero": 0,
+    "partial": 600,
+    "truncated": 259,
+    "emptyWithDiagnostics": 365,
+    "emptyWithoutDiagnostics": 0,
+    "maxTransfers": 3,
+    "maxSegments": 7
+  },
+  "coverage": {
+    "administrativeUnits": 25,
+    "policyExcludedUnits": [
+      "crimea",
+      "sevastopol"
+    ],
+    "totalAdministrativeUnits": 27,
+    "nonemptyPercent": 39.17,
+    "observedTransitModes": [
+      "BUS",
+      "RAIL",
+      "TRAM",
+      "TROLLEYBUS"
+    ],
+    "unobservedModes": [
+      "marshrutka",
+      "metro",
+      "carpool",
+      "taxi",
+      "bike",
+      "scooter",
+      "carsharing",
+      "transfer"
+    ],
+    "zeroTransitUnits": [
+      "cherkasy-oblast",
+      "chernihiv-oblast",
+      "donetsk-oblast",
+      "kherson-oblast",
+      "luhansk-oblast",
+      "mykolaiv-oblast",
+      "zhytomyr-oblast"
+    ],
+    "nodeStats": {
+      "cherkasy-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "chernihiv-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "chernivtsi-oblast": {
+        "outbound": 24,
+        "outboundTransit": 11,
+        "inbound": 24,
+        "inboundTransit": 9,
+        "journeys": 24
+      },
+      "dnipropetrovsk-oblast": {
+        "outbound": 24,
+        "outboundTransit": 16,
+        "inbound": 24,
+        "inboundTransit": 14,
+        "journeys": 49
+      },
+      "donetsk-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "ivano-frankivsk-oblast": {
+        "outbound": 24,
+        "outboundTransit": 14,
+        "inbound": 24,
+        "inboundTransit": 13,
+        "journeys": 37
+      },
+      "kharkiv-oblast": {
+        "outbound": 24,
+        "outboundTransit": 17,
+        "inbound": 24,
+        "inboundTransit": 16,
+        "journeys": 56
+      },
+      "kherson-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "khmelnytskyi-oblast": {
+        "outbound": 24,
+        "outboundTransit": 14,
+        "inbound": 24,
+        "inboundTransit": 14,
+        "journeys": 41
+      },
+      "kirovohrad-oblast": {
+        "outbound": 24,
+        "outboundTransit": 5,
+        "inbound": 24,
+        "inboundTransit": 5,
+        "journeys": 7
+      },
+      "kyiv": {
+        "outbound": 24,
+        "outboundTransit": 16,
+        "inbound": 24,
+        "inboundTransit": 15,
+        "journeys": 38
+      },
+      "kyiv-oblast": {
+        "outbound": 24,
+        "outboundTransit": 13,
+        "inbound": 24,
+        "inboundTransit": 14,
+        "journeys": 39
+      },
+      "luhansk-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "lviv-oblast": {
+        "outbound": 24,
+        "outboundTransit": 16,
+        "inbound": 24,
+        "inboundTransit": 15,
+        "journeys": 42
+      },
+      "mykolaiv-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      },
+      "odesa-oblast": {
+        "outbound": 24,
+        "outboundTransit": 14,
+        "inbound": 24,
+        "inboundTransit": 12,
+        "journeys": 33
+      },
+      "poltava-oblast": {
+        "outbound": 24,
+        "outboundTransit": 17,
+        "inbound": 24,
+        "inboundTransit": 16,
+        "journeys": 82
+      },
+      "rivne-oblast": {
+        "outbound": 24,
+        "outboundTransit": 14,
+        "inbound": 24,
+        "inboundTransit": 15,
+        "journeys": 39
+      },
+      "sumy-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 8,
+        "journeys": 0
+      },
+      "ternopil-oblast": {
+        "outbound": 24,
+        "outboundTransit": 14,
+        "inbound": 24,
+        "inboundTransit": 14,
+        "journeys": 41
+      },
+      "vinnytsia-oblast": {
+        "outbound": 24,
+        "outboundTransit": 16,
+        "inbound": 24,
+        "inboundTransit": 15,
+        "journeys": 43
+      },
+      "volyn-oblast": {
+        "outbound": 24,
+        "outboundTransit": 10,
+        "inbound": 24,
+        "inboundTransit": 11,
+        "journeys": 20
+      },
+      "zakarpattia-oblast": {
+        "outbound": 24,
+        "outboundTransit": 12,
+        "inbound": 24,
+        "inboundTransit": 15,
+        "journeys": 33
+      },
+      "zaporizhzhia-oblast": {
+        "outbound": 24,
+        "outboundTransit": 16,
+        "inbound": 24,
+        "inboundTransit": 14,
+        "journeys": 53
+      },
+      "zhytomyr-oblast": {
+        "outbound": 24,
+        "outboundTransit": 0,
+        "inbound": 24,
+        "inboundTransit": 0,
+        "journeys": 0
+      }
+    }
+  },
+  "geometry": {
+    "transitCoveragePercent": 99.84,
+    "walkCoveragePercent": 2.07,
+    "providerGeometryGaps": [
+      {
+        "probe": "chernivtsi-oblast->ivano-frankivsk-oblast",
+        "journeyId": "e3ee2cfb-7e6c-4534-bc6a-997bc6be38a4",
+        "mode": "TROLLEYBUS",
+        "source": "gtfs-static",
+        "providerName": "Івано-Франківськ — розклад (GTFS, Dozor)",
+        "routeName": "6",
+        "distanceMeters": null
+      },
+      {
+        "probe": "chernivtsi-oblast->ivano-frankivsk-oblast",
+        "journeyId": "f98e44ab-b2d7-4cc9-a067-74c256f2bc21",
+        "mode": "TROLLEYBUS",
+        "source": "gtfs-static",
+        "providerName": "Dozor — Ів-Франківськ розклад (GTFS)",
+        "routeName": "6",
+        "distanceMeters": null
+      }
+    ],
+    "walkSources": {
+      "walking-grid-estimate": 1275,
+      "osrm-foot-route": 27
+    }
+  },
+  "diagnostics": {
+    "contractFindings": [],
+    "walkingFindings": [],
+    "partialReasons": {
+      "unsupported_preference": 600,
+      "provider_error": 275,
+      "candidate_generation_truncated": 259,
+      "no_stop_within_walking_distance": 256,
+      "walking_routing_unavailable": 229
+    },
+    "providerErrors": {
+      "Київське метро: Київські джерела станцій, геометрії, розкладу або пересадок не зареєстровані чи вимкнені": 218,
+      "Zelectra: зони завершення поїздки тимчасово недоступні": 85,
+      "Частину варіантів відхилено: фактичний час або відстань пішохідного шляху не дозволяє здійснити маршрут.": 6
+    }
+  },
+  "observedTransitLegs": {
+    "RAIL": 1243,
+    "BUS": 28,
+    "TROLLEYBUS": 10,
+    "TRAM": 1
+  },
+  "latencyMs": {
+    "count": 600,
+    "p50": 778,
+    "p95": 10239,
+    "max": 18108
+  },
+  "limitations": [
+    "One departure instant and BALANCED strategy do not establish service at other dates, hours or strategies.",
+    "Administrative-center and station references do not cover every district, village, suburb or arbitrary address.",
+    "WALK-only responses are not transit witnesses; empty responses are measurements, not proof that no service exists.",
+    "Partial and truncated responses prevent a completeness claim; unknown fares are not zero fares.",
+    "A scheduled leg without provider geometry remains a provider-data gap, not permission to invent a route line."
+  ],
+  "auditDurationMs": 30
+}

@@ -1,0 +1,68 @@
+{
+  "providers": [
+    {
+      "id": "79ed78c3-03ed-4c17-b8b7-c40b55c6b238",
+      "name": "Київ — метро (геометрія ліній)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:33:51.662Z",
+      "updated_at": "2026-11-28T02:30:44.486Z"
+    },
+    {
+      "id": "583e8fce-0682-43bc-8a12-c715099a21fd",
+      "name": "Київ — метро (перший/останній поїзд)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:29:37.383Z",
+      "updated_at": "2026-11-28T02:30:44.087Z"
+    },
+    {
+      "id": "7c9b717a-f915-4c5a-8d1a-2c826c324035",
+      "name": "Київ — метро (інтервали руху)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:29:38.350Z",
+      "updated_at": "2026-11-28T02:30:44.189Z"
+    },
+    {
+      "id": "bfc4f3fc-eeaa-4aef-b807-eda237a6c7d3",
+      "name": "Київ — метро (пересадкові вузли)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:29:53.867Z",
+      "updated_at": "2026-11-28T02:30:44.274Z"
+    },
+    {
+      "id": "2bc0505c-cc94-45cf-8973-9dbab006e6bb",
+      "name": "Київ — метро (станції)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:29:54.770Z",
+      "updated_at": "2026-11-28T02:30:44.551Z"
+    },
+    {
+      "id": "b23412a7-aaf5-4dbd-a033-bd0646317ad1",
+      "name": "Київ — метро (години роботи станцій)",
+      "status": "disabled",
+      "health": "healthy",
+      "discovery_status": "VALIDATED",
+      "created_at": "2026-10-15T08:29:54.409Z",
+      "updated_at": "2026-11-28T02:30:44.355Z"
+    },
+    {
+      "id": "87c4edde-26e1-4bf6-9977-10aa214ef884",
+      "name": "Київ — метро (GeoJSON геометрія)",
+      "status": "enabled",
+      "health": "degraded",
+      "discovery_status": "DISCOVERED",
+      "created_at": "2026-10-09T20:32:53.553Z",
+      "updated_at": "2026-11-28T02:13:10.242Z"
+    }
+  ],
+  "audits": []
+}
