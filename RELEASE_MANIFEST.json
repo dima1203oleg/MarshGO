@@ -34,7 +34,7 @@
   "status": "NOT_RELEASED",
   "ready_for_server_deployment": false,
   "production_ready": false,
-  "server_sha": "44f954b3ce6099dde86cebfe7984079a078a5872",
+  "server_sha": "95bc34180161d7b68a8a60b1282cd92a88b891e8",
   "site_sha": "fef697e2603b43c5bc76a9f98e78dba50cc8b480",
   "ios_sha": "4353cec3cacbaf662ceea047402f361024292b22",
   "admin_sha": "4eb5d15d1692ebcdb5aae40dbcffc39446138fb5",

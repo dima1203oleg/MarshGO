@@ -1,3 +1,27 @@
+## 2026-11-28 07:42Z — QODER: root Server pin advanced to reviewed 95bc341; native integration CI pending — PARTIAL / NOT_RELEASED
+
+Task141 advances only the active root `server_sha` from `44f954b3` to
+`95bc34180161d7b68a8a60b1282cd92a88b891e8`, eliminating the stale OTP realtime fixture without changing
+Server code. Exact-SHA Server CI `46116315935` SUCCESS explicitly ran and passed realtime integration:
+1 test = 1 pass + 0 fail/cancelled/skipped, 2554.371558 ms. The corrected fixture blob `a722b77` also exists
+on protected main `378eccb`. Root Node 24.21.0 checks pass: focused 30/30; full 299 tests = 298 pass +
+0 fail + 1 opt-in skip, 2821.839375 ms; full lint, typecheck and diff checks. PR25 CI must now prove native
+integration on this pin before private portal access. Historical manifest records remain unchanged. Staging
+still runs `4c6e8a6`; production is untouched; product PARTIAL / NOT_RELEASED.
+
+## 2026-11-28 07:35Z — QODER: Task119 CI dependency removal proven; pinned OTP fixture isolated — PARTIAL / NOT_RELEASED
+
+PR25 `ee996e7880e238156bf83052234e2877e440eb53`, CI `46121666092`: server-only materialization cloned only
+Server `44f954b3`; native integration ran before private access. Lint/typecheck/unit passed, as did 21 core,
+1 partner and 2 navigation integration tests. The old realtime fixture then asserted disabled OTP status
+200, received 410 and cancelled its child test. Private access/build/E2E were skipped. Security
+`46121666052` passed Gitleaks and CodeQL. Task119 is complete without bypassing credentials or weakening tests.
+
+Task141 will advance the root manifest pin to reviewed Server PR200 HEAD `95bc341`, which already contains
+the email/password register fixture (blob `a722b77`), as does protected main `378eccb`. No Server code patch is
+needed. Exact-SHA Server CI must prove realtime integration first. Product PARTIAL / NOT_RELEASED;
+staging/production untouched.
+
 ## 2026-11-28 07:29Z — QODER: Task119 server-only integration materialization locally verified — PARTIAL / NOT_RELEASED
 
 Root integration no longer materializes Site/Admin/Partner. New `--server-only` mode clones/verifies only the

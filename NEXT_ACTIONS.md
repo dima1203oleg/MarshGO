@@ -1,3 +1,33 @@
+## RESUME BLOCK 2026-11-28 07:42Z — Task141 advances canonical Server pin to reviewed 95bc341; PR25 integration proof pending — PARTIAL / NOT_RELEASED
+
+Task141 changes only the top-level `RELEASE_MANIFEST.json` Server pin from stale `44f954b3` to reviewed
+Server PR200 HEAD `95bc34180161d7b68a8a60b1282cd92a88b891e8`. The old pin's realtime fixture called
+hard-disabled OTP and failed `410 !== 200`; the reviewed pin already uses email/password registration.
+Server exact-SHA CI `46116315935` is SUCCESS and explicitly executed realtime integration: 1 test,
+1 pass, 0 fail/cancelled/skipped, duration 2554.371558 ms. Protected Server main `378eccb` contains the
+same corrected fixture blob `a722b77`; no Server source patch was needed.
+
+Root Node 24.21.0 gates pass: focused materialization/manifest contracts 30/30, full suite 299 tests =
+298 pass + 0 fail + 1 opt-in skip (2821.839375 ms), full lint, typecheck and diff checks. Publish this pin
+and require the resulting PR25 CI to prove native canonical integration passes before private portal access.
+Historical manifest audit entries remain immutable evidence; only the active pin changes. Staging still runs
+`4c6e8a6`, production 7777/zrok are untouched, and product remains PARTIAL / NOT_RELEASED.
+
+## RESUME BLOCK 2026-11-28 07:35Z — Task119 dependency removal proven in CI; old pinned OTP fixture isolated as Task141 — PARTIAL / NOT_RELEASED
+
+Task119 is complete at root `ee996e7880e238156bf83052234e2877e440eb53` (PR25). Exact-SHA CI
+`46121666092` proves `--server-only` cloned only Server `44f954b3` and native integration executed before
+private portal access: lint/typecheck/unit gates passed; 21 core + 1 partner + 2 navigation integration tests
+passed. The old pinned `realtime-cluster.integration.test.ts` then failed at its disabled OTP registration
+(`410 !== 200`) and its child test was cancelled. Private access, build and E2E were correctly skipped.
+Security `46121666052` is SUCCESS for Gitleaks and CodeQL. No credential or test was bypassed.
+
+Task141 will update the root immutable Server pin to reviewed PR200 HEAD `95bc341`, which already contains
+the email/password registration fixture (blob `a722b77`); protected main `378eccb` has the same fixed blob.
+No Server code patch is needed. Exact-SHA Server CI must prove the realtime integration before the root pin
+advances. This is a stale root-pin defect, not a private-repository blocker. Staging/production remain untouched;
+product PARTIAL / NOT_RELEASED.
+
 ## RESUME BLOCK 2026-11-28 07:29Z — Task119 server-only integration materialization locally verified; remote execution pending — PARTIAL / NOT_RELEASED
 
 Task119 removes the unnecessary private Admin/Partner dependency from native canonical Server integration.
