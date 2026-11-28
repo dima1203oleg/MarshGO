@@ -17,6 +17,10 @@ shapes not to be replaced with straight lines, so no Server routing patch is jus
 for this archive remain unconfirmed. Evidence: `national-directed-matrix-independent-audit-2026-11-28-4c6e8a6.json`
 and `ivano-frankivsk-gtfs-shape-gap-2026-11-28.json`; reproducible auditor and 8 regression tests are included.
 Full root `npm test`: 297 tests = 296 pass + 0 fail + 1 opt-in skip; targeted ESLint and root typecheck pass.
+PR25 commit `1f24b63` CI run `46119986053` independently executed all eight audit regressions and the
+same 297-test summary; lint/typecheck passed, while integration remains blocked by the existing private
+`MarshGO-Admin` clone HTTP 403, so build/bundle/E2E steps were skipped. Security run `46119986066` is
+SUCCESS for Gitleaks and CodeQL. Task139 is complete with PARTIAL geometry/coverage and NOT_RELEASED.
 The 702-pair matrix, other dates/hours/mode-only combinations, arbitrary addresses and Qoder Browser E2E
 remain incomplete. Staging still runs `4c6e8a6`, not Server HEAD `95bc341`; production 7777/zrok untouched.
 Product status PARTIAL / NOT_RELEASED.

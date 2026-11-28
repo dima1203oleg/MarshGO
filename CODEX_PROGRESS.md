@@ -16,7 +16,11 @@ Zhytomyr have no transit witness in this matrix. Coverage remains PARTIAL, relea
 matrix SHA-256 `9e43266e2242b4448d91087b0b1644d568b7737b15b32d363b17dc8c4708c117` is unchanged.
 Added reproducible independent auditor, provider-gap evidence and fail-closed regressions for walking,
 geometry acceptance, incomplete pair sets and runtime drift. Full root `npm test` executed 297 tests:
-296 pass, 0 fail, 1 opt-in skip; targeted ESLint and root typecheck pass. The 702-pair matrix, temporal/mode-only/address
+296 pass, 0 fail, 1 opt-in skip; targeted ESLint and root typecheck pass. PR25 exact-SHA CI run
+`46119986053` explicitly executed all eight audit regressions and reported 297 tests = 296 pass + 0 fail +
+1 skip; lint/typecheck passed, but the existing private `MarshGO-Admin` clone HTTP 403 stopped integration
+and skipped build/bundle/E2E. Security run `46119986066` passed Gitleaks and CodeQL. Task139 is complete;
+geometry/national coverage remain PARTIAL and release NOT_RELEASED. The 702-pair matrix, temporal/mode-only/address
 coverage and Qoder Browser E2E remain incomplete; production 7777/zrok untouched.
 
 ## 2026-11-28 06:24Z — QODER: OSRM SSRF boundary fix + empty-corridor/truncation audits — PARTIAL / NOT_RELEASED
