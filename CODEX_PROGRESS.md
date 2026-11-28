@@ -1,12 +1,16 @@
-## 2026-11-28 07:42Z — QODER: root Server pin advanced to reviewed 95bc341; native integration CI pending — PARTIAL / NOT_RELEASED
+## 2026-11-28 07:51Z — QODER: pinned Server 95bc341 realtime integration verified; Admin 403 remains external — PARTIAL / NOT_RELEASED
 
 Task141 advances only the active root `server_sha` from `44f954b3` to
 `95bc34180161d7b68a8a60b1282cd92a88b891e8`, eliminating the stale OTP realtime fixture without changing
 Server code. Exact-SHA Server CI `46116315935` SUCCESS explicitly ran and passed realtime integration:
 1 test = 1 pass + 0 fail/cancelled/skipped, 2554.371558 ms. The corrected fixture blob `a722b77` also exists
 on protected main `378eccb`. Root Node 24.21.0 checks pass: focused 30/30; full 299 tests = 298 pass +
-0 fail + 1 opt-in skip, 2821.839375 ms; full lint, typecheck and diff checks. PR25 CI must now prove native
-integration on this pin before private portal access. Historical manifest records remain unchanged. Staging
+0 fail + 1 opt-in skip, 2821.839375 ms; full lint, typecheck and diff checks. Published root
+`c75f9d61a6b54eea71d9d26d0a4e62443bcb512e`; PR25 CI `46122500484` proves native integration completed
+before private access and explicitly passed realtime 1/1, 0 fail/cancelled/skipped, 2715.565927 ms.
+Lint/typecheck/unit/build/bundle and Security `46122500476` passed. Full materialization subsequently hit
+the existing private Admin clone HTTP 403; Docker/browser/E2E were skipped. Task141 is complete; no Server
+patch, credential bypass or test weakening was used. Historical manifest records remain unchanged. Staging
 still runs `4c6e8a6`; production is untouched; product PARTIAL / NOT_RELEASED.
 
 ## 2026-11-28 07:35Z — QODER: Task119 CI dependency removal proven; pinned OTP fixture isolated — PARTIAL / NOT_RELEASED

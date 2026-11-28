@@ -1,4 +1,4 @@
-## RESUME BLOCK 2026-11-28 07:42Z — Task141 advances canonical Server pin to reviewed 95bc341; PR25 integration proof pending — PARTIAL / NOT_RELEASED
+## RESUME BLOCK 2026-11-28 07:51Z — Task141 canonical Server pin and realtime integration verified; private Admin 403 remains — PARTIAL / NOT_RELEASED
 
 Task141 changes only the top-level `RELEASE_MANIFEST.json` Server pin from stale `44f954b3` to reviewed
 Server PR200 HEAD `95bc34180161d7b68a8a60b1282cd92a88b891e8`. The old pin's realtime fixture called
@@ -8,9 +8,13 @@ Server exact-SHA CI `46116315935` is SUCCESS and explicitly executed realtime in
 same corrected fixture blob `a722b77`; no Server source patch was needed.
 
 Root Node 24.21.0 gates pass: focused materialization/manifest contracts 30/30, full suite 299 tests =
-298 pass + 0 fail + 1 opt-in skip (2821.839375 ms), full lint, typecheck and diff checks. Publish this pin
-and require the resulting PR25 CI to prove native canonical integration passes before private portal access.
-Historical manifest audit entries remain immutable evidence; only the active pin changes. Staging still runs
+298 pass + 0 fail + 1 opt-in skip (2821.839375 ms), full lint, typecheck and diff checks. Published root
+`c75f9d61a6b54eea71d9d26d0a4e62443bcb512e`; PR25 CI `46122500484` proves Server-only materialization used
+`95bc341`, the entire native integration step passed before private access, and realtime explicitly passed
+1/1 with 0 fail/cancelled/skipped (2715.565927 ms). Lint, typecheck, unit, build and bundle also passed.
+Security `46122500476` passed. Full four-repository materialization then hit the existing private
+`MarshGO-Admin` clone HTTP 403, so Docker/browser/E2E gates were skipped; this is an external access blocker,
+not a Server failure. Task141 is complete. Historical manifest entries stay immutable; staging still runs
 `4c6e8a6`, production 7777/zrok are untouched, and product remains PARTIAL / NOT_RELEASED.
 
 ## RESUME BLOCK 2026-11-28 07:35Z — Task119 dependency removal proven in CI; old pinned OTP fixture isolated as Task141 — PARTIAL / NOT_RELEASED
