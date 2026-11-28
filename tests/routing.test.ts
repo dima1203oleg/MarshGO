@@ -69,11 +69,26 @@ describe('OSRM-compatible routing adapter', () => {
     assert.deepEqual(route.geometry, [[24,49],[24.2,49.2],[24.5,49.5],[25,50]]);
     assert.equal(route.distanceMeters, 18500);
     assert.deepEqual(route.legs, [{ distanceMeters: 4000, durationSeconds: 300 }, { distanceMeters: 6000, durationSeconds: 420 }, { distanceMeters: 8500, durationSeconds: 480 }]);
-    assert.match(requested[0], /24,49;24\.2,49\.2;24\.5,49\.5;25,50\?/);
+    assert.equal(requested[0], '/route/v1/driving/24,49;24.2,49.2;24.5,49.5;25,50?overview=full&geometries=geojson&steps=true');
   });
 
   it('does not invent a route when the provider is unavailable', async () => {
     delete process.env.ROUTING_ENGINE_URL;
     await assert.rejects(() => getRoadRoute([23.86, 49.25], [24.03, 49.84]), RoutingUnavailableError);
+  });
+
+  it('rejects routing engine URLs outside HTTP(S) or with embedded credentials', async () => {
+    for (const endpoint of [
+      'file:///tmp/osrm',
+      'ftp://127.0.0.1/route/v1/driving',
+      'data:application/json,{}',
+      'http://user:password@127.0.0.1:9/route/v1/driving',
+    ]) {
+      process.env.ROUTING_ENGINE_URL = endpoint;
+      await assert.rejects(
+        () => getRoadRoute([23.86, 49.25], [24.03, 49.84]),
+        (error: unknown) => error instanceof RoutingUnavailableError && /Routing endpoint is invalid/.test(error.message),
+      );
+    }
   });
 });
