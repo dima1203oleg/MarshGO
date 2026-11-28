@@ -1,0 +1,34 @@
+{
+  "evidenceType": "READ_ONLY_PROVIDER_ARCHIVE_INSPECTION",
+  "measuredAt": "2026-11-28T07:04:05.000Z",
+  "provider": "Івано-Франківськ — розклад (GTFS, Dozor)",
+  "feedUrl": "https://city.dozor.tech/iv-frankivsk/gtfs/static.zip",
+  "archiveSha256": "2f267dd518669a151c845102b98b4f562e663e35ca182e1b986207da59874e46",
+  "archiveFiles": [
+    "calendar.txt",
+    "agency.txt",
+    "routes.txt",
+    "stops.txt",
+    "trips.txt",
+    "stop_times.txt"
+  ],
+  "hasShapesTxt": false,
+  "route": {
+    "routeId": "897",
+    "shortName": "6",
+    "longName": ".№ Т06 Радіозавод - Європейська площа",
+    "extendedGtfsRouteType": 11
+  },
+  "tripCount": 24,
+  "tripsWithBlankShapeId": 24,
+  "sampleTripIds": [
+    "954273",
+    "954274",
+    "954275"
+  ],
+  "affectedMatrixProbe": "chernivtsi-oblast->ivano-frankivsk-oblast",
+  "affectedTransitLegsWithoutGeometry": 2,
+  "conclusion": "The two missing TROLLEYBUS route-6 geometries originate from absent provider shape data. Canonical routing intentionally does not invent a straight-line ridden path or distance.",
+  "commercialRights": "UNCONFIRMED",
+  "releaseStatus": "NOT_RELEASED"
+}

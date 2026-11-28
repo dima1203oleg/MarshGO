@@ -1,3 +1,24 @@
+## 2026-11-28 07:05Z — QODER: independent acceptance of 600 directed national probes — PARTIAL / NOT_RELEASED
+
+Task139 matrix execution is complete on staging `4c6e8a6` with stable runtime identity, one positive
+control, 2/2 negative controls and 600/600 unique directed pairs. Independent audit verifies 235 nonempty,
+365 diagnosed empty, 0 errors, 677 transit journeys, max 3 transfers/7 segments and p50/p95 778/10,239 ms.
+Probe acceptance and walking policy PASS. All 423 WALK legs over 1 km are access/egress within the
+intentional 15 km intercity rule; max transfer is 372 m, max total WALK 14,389 m. Geometry is PARTIAL:
+1280/1282 transit and 27/1302 WALK legs have lines. The two missing trolleybus geometries are route 6 in
+Chernivtsi→Ivano-Frankivsk; published GTFS SHA-256
+`2f267dd518669a151c845102b98b4f562e663e35ca182e1b986207da59874e46` has no `shapes.txt` and 24/24
+blank route shape IDs. No product fix or invented geometry is warranted; archive commercial rights remain
+unconfirmed.
+
+Only BUS/RAIL/TRAM/TROLLEYBUS were observed; Cherkasy, Chernihiv, Donetsk, Kherson, Luhansk, Mykolaiv and
+Zhytomyr have no transit witness in this matrix. Coverage remains PARTIAL, release NOT_RELEASED. Original
+matrix SHA-256 `9e43266e2242b4448d91087b0b1644d568b7737b15b32d363b17dc8c4708c117` is unchanged.
+Added reproducible independent auditor, provider-gap evidence and fail-closed regressions for walking,
+geometry acceptance, incomplete pair sets and runtime drift. Full root `npm test` executed 297 tests:
+296 pass, 0 fail, 1 opt-in skip; targeted ESLint and root typecheck pass. The 702-pair matrix, temporal/mode-only/address
+coverage and Qoder Browser E2E remain incomplete; production 7777/zrok untouched.
+
 ## 2026-11-28 06:24Z — QODER: OSRM SSRF boundary fix + empty-corridor/truncation audits — PARTIAL / NOT_RELEASED
 
 Task140 published canonical Server `95bc34180161d7b68a8a60b1282cd92a88b891e8` to PR200 and root

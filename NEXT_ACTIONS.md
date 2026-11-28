@@ -1,3 +1,26 @@
+## RESUME BLOCK 2026-11-28 07:05Z — 600-pair matrix independently audited; probe/walking PASS, geometry/coverage PARTIAL — NOT_RELEASED
+
+Task139 completed all 25x24=600 directed searches against stable staging `4c6e8a6`, instance
+`8d7d63ed-2f70-4b96-ba79-b62ea4b00713`, at one BALANCED departure instant. The historical matrix is
+unchanged (4,216,836 bytes, SHA-256 `9e43266e2242b4448d91087b0b1644d568b7737b15b32d363b17dc8c4708c117`).
+Independent audit: 235 nonempty (39.17%), 365 empty with diagnostics, 0 errors, 677 transit journeys,
+maximum 3 transfers/7 segments, p50 778 ms/p95 10,239 ms. Probe contract/runtime/controls and walking
+policy PASS. Geometry and national coverage remain PARTIAL: only BUS/RAIL/TRAM/TROLLEYBUS observed;
+seven units have no inbound/outbound transit witness; 1280/1282 transit legs and 27/1302 WALK legs have
+geometry. All 423 WALK legs over 1 km are legal intercity access/egress under the deployed 15 km rule;
+maximum transfer WALK is 372 m and maximum total WALK is 14,389 m. No unknown fare ranked as zero.
+
+The two geometry gaps are TROLLEYBUS route 6 in Chernivtsi→Ivano-Frankivsk. Read-only inspection of the
+published archive SHA-256 `2f267dd518669a151c845102b98b4f562e663e35ca182e1b986207da59874e46`
+confirms no `shapes.txt` and blank `shape_id` on all 24 route trips. Canonical tests require missing source
+shapes not to be replaced with straight lines, so no Server routing patch is justified. Commercial rights
+for this archive remain unconfirmed. Evidence: `national-directed-matrix-independent-audit-2026-11-28-4c6e8a6.json`
+and `ivano-frankivsk-gtfs-shape-gap-2026-11-28.json`; reproducible auditor and 8 regression tests are included.
+Full root `npm test`: 297 tests = 296 pass + 0 fail + 1 opt-in skip; targeted ESLint and root typecheck pass.
+The 702-pair matrix, other dates/hours/mode-only combinations, arbitrary addresses and Qoder Browser E2E
+remain incomplete. Staging still runs `4c6e8a6`, not Server HEAD `95bc341`; production 7777/zrok untouched.
+Product status PARTIAL / NOT_RELEASED.
+
 ## RESUME BLOCK 2026-11-28 06:24Z — OSRM SSRF fix published; corridor and truncation audits complete — PARTIAL / NOT_RELEASED
 
 Task138/139/140. Read-only candidate audit found intentional bounded guards, not proof of a GTFS defect:
