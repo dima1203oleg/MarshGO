@@ -1,0 +1,390 @@
+{
+  "verifiedAt": "2026-11-28T02:31:06.888Z",
+  "scope": "--kyiv-metro",
+  "before": [
+    {
+      "name": "Київ — метро (геометрія ліній)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/5/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "GeoJSON feed",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30312
+      }
+    },
+    {
+      "name": "Київ — метро (перший/останній поїзд)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/13/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30376
+      }
+    },
+    {
+      "name": "Київ — метро (інтервали руху)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/14/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30318
+      }
+    },
+    {
+      "name": "Київ — метро (пересадкові вузли)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/15/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30317
+      }
+    },
+    {
+      "name": "Київ — метро (станції)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/4/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "GeoJSON feed",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30313
+      }
+    },
+    {
+      "name": "Київ — метро (години роботи станцій)",
+      "status": "disabled",
+      "health": "offline",
+      "feed_url": "https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/transport_public/MapServer/12/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": "The operation was aborted due to timeout",
+      "last_report": {
+        "error": "The operation was aborted due to timeout",
+        "checks": [
+          {
+            "ok": false,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "The operation was aborted due to timeout"
+          }
+        ],
+        "counts": {},
+        "health": "offline",
+        "responseMs": 30322
+      }
+    },
+    {
+      "name": "Київ — метро (GeoJSON геометрія)",
+      "status": "enabled",
+      "health": "degraded",
+      "feed_url": "https://data.kyivcity.gov.ua/dataset/rozklad-rukhu-miskoho-elektrychnoho-ta-avtomobilnoho-transportu-dep-transport/resource/5e385793-58e2-49eb-b856-a963dd7486bb/data/download",
+      "last_error": null,
+      "last_report": {
+        "bbox": [
+          30.355051788000026,
+          50.36658194100005,
+          30.696736315000066,
+          50.52313828800004
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "name": "Feed accessible",
+            "detail": "HTTP 200, application/geo+json; charset=UTF-8"
+          },
+          {
+            "ok": false,
+            "name": "GEOJSON schema validation",
+            "detail": "Deferred to explicit provider validation"
+          }
+        ],
+        "counts": {
+          "features": 98,
+          "routes_metro": 6
+        },
+        "health": "healthy",
+        "responseMs": 239,
+        "health_probe": {
+          "checks": [
+            {
+              "ok": true,
+              "name": "Feed accessible",
+              "detail": "HTTP 200, application/geo+json; charset=UTF-8"
+            },
+            {
+              "ok": false,
+              "name": "GEOJSON schema validation",
+              "detail": "Deferred to explicit provider validation"
+            }
+          ],
+          "counts": {},
+          "health": "degraded",
+          "responseMs": 323
+        },
+        "last_probe_at": "2026-11-28T02:13:10.242229+00:00"
+      }
+    }
+  ],
+  "after": [
+    {
+      "name": "Київ — метро (геометрія ліній)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/5/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "last_error": null,
+      "last_report": {
+        "bbox": [
+          30.355051788000026,
+          50.36658194100005,
+          30.696736315000066,
+          50.52313828800004
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "name": "GeoJSON FeatureCollection",
+            "detail": "98 features"
+          },
+          {
+            "ok": true,
+            "name": "Supported route/station geometries",
+            "detail": "98 usable features; 6 normalized routes/stops"
+          }
+        ],
+        "counts": {
+          "features": 98,
+          "routes_metro": 6
+        },
+        "health": "healthy",
+        "responseMs": 93,
+        "sourceVersion": "dff415e464dc922a70f31c9243c7d6860a083ccfb36092434b614240a65d761e"
+      },
+      "last_checked_at": "2026-11-28T02:30:44.486Z"
+    },
+    {
+      "name": "Київ — метро (перший/останній поїзд)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/20/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": null,
+      "last_report": {
+        "checks": [
+          {
+            "ok": true,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "ArcGIS JSON; 104 records, 10 fields"
+          }
+        ],
+        "counts": {
+          "schedule_records": 104
+        },
+        "health": "healthy",
+        "responseMs": 131
+      },
+      "last_checked_at": "2026-11-28T02:30:44.087Z"
+    },
+    {
+      "name": "Київ — метро (інтервали руху)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/19/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": null,
+      "last_report": {
+        "checks": [
+          {
+            "ok": true,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "ArcGIS JSON; 54 records, 7 fields"
+          }
+        ],
+        "counts": {
+          "schedule_records": 54
+        },
+        "health": "healthy",
+        "responseMs": 73
+      },
+      "last_checked_at": "2026-11-28T02:30:44.189Z"
+    },
+    {
+      "name": "Київ — метро (пересадкові вузли)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/18/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": null,
+      "last_report": {
+        "checks": [
+          {
+            "ok": true,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "ArcGIS JSON; 357 records, 8 fields"
+          }
+        ],
+        "counts": {
+          "schedule_records": 357
+        },
+        "health": "healthy",
+        "responseMs": 78
+      },
+      "last_checked_at": "2026-11-28T02:30:44.274Z"
+    },
+    {
+      "name": "Київ — метро (станції)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/4/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "last_error": null,
+      "last_report": {
+        "bbox": [
+          30.35506162200005,
+          50.367111700000066,
+          30.696166576000053,
+          50.52272693100008
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "name": "GeoJSON FeatureCollection",
+            "detail": "52 features"
+          },
+          {
+            "ok": true,
+            "name": "Supported route/station geometries",
+            "detail": "52 usable features; 52 normalized routes/stops"
+          }
+        ],
+        "counts": {
+          "features": 52,
+          "stops_metro": 52
+        },
+        "health": "healthy",
+        "responseMs": 57,
+        "sourceVersion": "397388b1dd425ff58dcd3c52dcd2e02e6fb6e8b074476c0106089d3b3b7570be"
+      },
+      "last_checked_at": "2026-11-28T02:30:44.551Z"
+    },
+    {
+      "name": "Київ — метро (години роботи станцій)",
+      "status": "disabled",
+      "health": "healthy",
+      "feed_url": "https://gis.kyivcity.gov.ua/server/rest/services/KYIV_API/transport_public/FeatureServer/21/query?where=1%3D1&outFields=*&returnGeometry=false&f=json",
+      "last_error": null,
+      "last_report": {
+        "checks": [
+          {
+            "ok": true,
+            "name": "Kyiv Open Data schedule API",
+            "detail": "ArcGIS JSON; 52 records, 9 fields"
+          }
+        ],
+        "counts": {
+          "schedule_records": 52
+        },
+        "health": "healthy",
+        "responseMs": 65
+      },
+      "last_checked_at": "2026-11-28T02:30:44.355Z"
+    },
+    {
+      "name": "Київ — метро (GeoJSON геометрія)",
+      "status": "enabled",
+      "health": "degraded",
+      "feed_url": "https://data.kyivcity.gov.ua/dataset/rozklad-rukhu-miskoho-elektrychnoho-ta-avtomobilnoho-transportu-dep-transport/resource/5e385793-58e2-49eb-b856-a963dd7486bb/data/download",
+      "last_error": null,
+      "last_report": {
+        "bbox": [
+          30.355051788000026,
+          50.36658194100005,
+          30.696736315000066,
+          50.52313828800004
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "name": "Feed accessible",
+            "detail": "HTTP 200, application/geo+json; charset=UTF-8"
+          },
+          {
+            "ok": false,
+            "name": "GEOJSON schema validation",
+            "detail": "Deferred to explicit provider validation"
+          }
+        ],
+        "counts": {
+          "features": 98,
+          "routes_metro": 6
+        },
+        "health": "healthy",
+        "responseMs": 239,
+        "health_probe": {
+          "checks": [
+            {
+              "ok": true,
+              "name": "Feed accessible",
+              "detail": "HTTP 200, application/geo+json; charset=UTF-8"
+            },
+            {
+              "ok": false,
+              "name": "GEOJSON schema validation",
+              "detail": "Deferred to explicit provider validation"
+            }
+          ],
+          "counts": {},
+          "health": "degraded",
+          "responseMs": 323
+        },
+        "last_probe_at": "2026-11-28T02:13:10.242229+00:00"
+      },
+      "last_checked_at": "2026-11-28T02:13:10.242Z"
+    }
+  ],
+  "valid": false
+}

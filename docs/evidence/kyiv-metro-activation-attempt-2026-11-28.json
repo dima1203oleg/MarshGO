@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-11-28T02:37:53.085Z",
+  "completedAt": "2026-11-28T02:37:53.220Z",
+  "results": [
+    {
+      "id": "79ed78c3-03ed-4c17-b8b7-c40b55c6b238",
+      "expectedName": "Київ — метро (геометрія ліній)",
+      "startedAt": "2026-11-28T02:37:53.213Z",
+      "completedAt": "2026-11-28T02:37:53.219Z",
+      "http": 403,
+      "ok": false,
+      "response": null,
+      "error": {
+        "code": "forbidden",
+        "message": "Admin role is required",
+        "requestId": "480c9ad5-b6dc-48e2-80c9-7828f1845b68"
+      }
+    }
+  ],
+  "error": "Activation failed for 79ed78c3-03ed-4c17-b8b7-c40b55c6b238: HTTP 403"
+}

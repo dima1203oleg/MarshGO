@@ -1,4 +1,78 @@
-## RESUME BLOCK 2026-11-18 — walk/bike/scooter geometry VERIFIED + runtime config-gap + API down
+## RESUME BLOCK 2026-11-28 02:43Z — Kyiv official metro GIS restored; Server 4c6e8a6 CI/runtime; admin activation blocker
+
+Task124/126/128. Server integration branch qoder/server-national-main-20261128 is clean at
+4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5; PR200 OPEN/MERGEABLE at that exact head. Protected
+Server main remains 378eccbdd320ff5ddf2491dd9bc613b55237f998. Seven Kyiv official ArcGIS sources
+were migrated from the offline MapServer host to the current FeatureServer layers: metro 20/19/18/21,
+minibus geometry 1, metro lines 5 and stations 4. All seven live probes returned HTTP 200.
+Targeted tests 31/31, lint and typecheck passed. The existing production parser built 6 routes,
+52 stops, 2261 trips, 6 shapes and 2 calendars; a real Вокзальна→Позняки parser witness has one
+transfer, geometry on every segment, frequency semantics and the city tariff registry fare.
+
+Exact-SHA CI runs 46098352115 (push) and 46098353761 (PR) both SUCCESS. Logs prove execution:
+unit 879 = 873 pass + 6 opt-in skip + 0 fail; logged integration invocations total 93/93 pass,
+0 fail/skip. Lint, typecheck, migrations, transaction checks, high-severity audit gate, production
+image build/smoke and Compose lifecycle passed. npm audit still reports 14 moderate advisories.
+Evidence: docs/evidence/server-pr200-ci-4c6e8a6-2026-11-28.json.
+
+Owned staging 3002 now runs exact clean SHA 4c6e8a6, build national-consolidated-4c6e8a6-20261128,
+instance 8d7d63ed-2f70-4b96-ba79-b62ea4b00713; /readyz reports database/realtime connected and
+geocoder ok. Narrow seed refreshed all six metro rows to healthy/VALIDATED official URLs but
+intentionally preserved status=disabled. The existing authenticated admin PATCH endpoint rejected
+activation with HTTP 403 forbidden / Admin role is required (requestId
+480c9ad5-b6dc-48e2-80c9-7828f1845b68). No SQL or alternate activation path was used; all six remain
+disabled and audit_events has no activation rows. This is a concrete staging authorization blocker.
+
+Live API control on 4c6e8a6: METRO-only Вокзальна→Позняки returned HTTP 200, 0 journeys and the
+explicit provider error that Kyiv metro sources are unregistered or disabled. The corrected all-mode
+positive control returned HTTP 200, 36 candidates and 3 real trolleybus/bus multimodal journeys,
+so the empty metro result is not an API-wide failure. Evidence:
+docs/evidence/kyiv-metro-api-control-2026-11-28-4c6e8a6.json plus parser/seed/activation artifacts.
+Activation requires an authorized staging admin; after activation rerun the same control and require
+a METRO witness, no excluded modes, valid geometry, transfer, chronology, duration and fare semantics.
+
+Production remains untouched: no 7777 listener and public zrok still HTTP 502, therefore Qoder Browser
+E2E remains BLOCKED rather than PASS. Root PR25 remains BLOCKED by private MarshGO-Admin clone 403
+(run 46095176683). Separate CodeQL check 140825062964 reports alert #12 at
+server/routing/providers/osrmTransport.ts:32; current source validates coordinates and uses a
+configuration-owned host, with no dismissal or suppression. Site consolidation/gates, Odesa and
+Ivano-Frankivsk graph configuration, national feed gaps and release remain open.
+Product status PARTIAL / NOT_RELEASED.
+
+
+## RESUME BLOCK 2026-11-28 — Server consolidation PR200 + exact-SHA staging + evidence semantics correction
+
+Task124/126/127/128. Server integration branch qoder/server-national-main-20261128 is clean at
+853aeb254bc383dc4f26bfd0a9b29043f5d06528; PR200 is OPEN/MERGEABLE. Protected Server main remains
+378eccbdd320ff5ddf2491dd9bc613b55237f998. Two Kilo omissions were fixed and covered by functional
+regressions: optional national fallback failure preserves the valid primary response; the inherited
+4-hour egress-spill guard rejects vehicle arrival beyond the journey horizon while retaining bounded
+post-arrival walking. Unknown fare is never represented as zero.
+
+Exact-SHA CI runs 46096576432 (push) and 46096571127 (PR) both SUCCESS. Logs prove execution:
+unit 878 tests = 872 pass + 6 opt-in skip + 0 fail; integration 18 suites / 90 tests, all pass.
+Lint, typecheck, migrations, transaction checks, audit, production image build/smoke and Compose
+lifecycle also passed. PR https://github.com/dima1203oleg/MarshGO-Server/pull/200.
+
+Owned staging 3002 now runs that exact clean SHA, build national-consolidated-20261128, built
+2026-11-28T02:10:39.000Z, instance fcbd297b-4886-4dfd-86e7-0df34c79da1c. /readyz reports
+database/realtime connected and geocoder ok. Production was not touched: no 7777 listener and public
+zrok still HTTP 502, therefore Browser E2E remains BLOCKED rather than PASS.
+
+Evidence correction: the consolidated 89-search artifact remains tied to old Server 3ad865e and is
+not new-SHA acceptance. Its Lviv and Dnipro urban alternates resolve to same-name places in other
+oblasts; those records are excluded from geographic coverage claims. Kyiv urban station semantics
+were corrected after that record. A separate serial live regression artifact on 853aeb2 uses the
+previously verified Lviv station (23.9940149,49.8391719) and Kyiv station (30.4907708,50.4406219),
+all 12 Kyiv mode controls, selected intercity controls, strategies and negative controls.
+
+Root PR25 remains BLOCKED: verify run 46095176683 cannot clone private MarshGO-Admin (HTTP 403).
+Security workflow runs 46095169957/46095176634 passed CodeQL+Gitleaks, but separate PR CodeQL check
+140825062964 reports alert #12 (js/request-forgery) at server/routing/providers/osrmTransport.ts:32.
+Current source range-validates user coordinates and takes the host only from server configuration;
+no dismissal or suppression was made. Site consolidation/gates and national completeness remain open.
+Product status PARTIAL / NOT_RELEASED.
+
 
 Task122. Canonical Server d554ae9 (base 378eccb, main unchanged), isolated server-health-121.
 Owner geometry priority answered with a live in-process proof (Node24.21.0+tsx, /tmp/geometry-proof-122.ts):

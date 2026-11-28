@@ -1,4 +1,59 @@
-## 2026-11-18 — QODER: walk/bike/scooter geometry VERIFIED + runtime config-gap + API down — PARTIAL / NOT_RELEASED
+## 2026-11-28 02:43Z — QODER: Kyiv metro official GIS recovery + Server 4c6e8a6 — PARTIAL / NOT_RELEASED
+
+Task124/126/128. Server PR200 head is 4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5,
+OPEN/MERGEABLE, clean worktree; protected main remains 378eccb. Replaced seven obsolete Kyiv
+MapServer URLs with verified official FeatureServer layers (metro schedule 20/19/18/21, minibus
+geometry 1, metro lines 5, stations 4). Seven live HTTP 200 probes, 31/31 targeted tests, lint and
+typecheck passed. Existing parser proof: 6 routes, 52 stops, 2261 trips, 6 shapes, 2 calendars;
+Вокзальна→Позняки yields 5 itineraries and a one-transfer metro witness with geometry, frequency
+semantics and city-tariff fare. No parallel adapter or registry was added.
+
+Exact-SHA push/PR CI 46098352115/46098353761 SUCCESS. Logs: unit 879 = 873 pass + 6 opt-in skip +
+0 fail; integration logged invocations 93/93 pass, 0 fail/skip. Other lint/typecheck/migration/
+transaction/audit/image/Compose gates passed; npm audit reports 14 moderate advisories.
+Staging 3002 refreshed to exact clean 4c6e8a6, instance 8d7d63ed-2f70-4b96-ba79-b62ea4b00713;
+readyz database/realtime/geocoder ok.
+
+Seed made all six metro rows healthy/VALIDATED on official URLs but preserved disabled status.
+Admin PATCH activation failed HTTP 403 (Admin role is required); no SQL/bypass was used, all six
+remain disabled and no activation audit rows exist. Live METRO-only control returned 0 with that
+explicit provider error; corrected all-mode control returned 3 real trolleybus/bus chains from 36
+candidates. Metro API acceptance is BLOCKED pending an authorized staging admin, not PASS.
+Evidence artifacts: server-pr200-ci-4c6e8a6-2026-11-28.json,
+kyiv-official-live-parser-probe-2026-11-28.json, kyiv-metro-seed-staging-2026-11-28.json,
+kyiv-metro-activation-attempt-2026-11-28.json,
+kyiv-metro-provider-state-after-activation-attempt-2026-11-28.json and
+kyiv-metro-api-control-2026-11-28-4c6e8a6.json.
+
+Production untouched: 7777 absent, zrok 502, Qoder Browser E2E BLOCKED. Root PR25 still blocked by
+private Admin clone 403 and separate CodeQL alert #12 at OSRM URL construction; no suppression.
+Site gates, remaining national feed/graph gaps and release remain open. PARTIAL / NOT_RELEASED.
+
+
+## 2026-11-28 — QODER: Server PR200, clean staging 853aeb2, national live regression — PARTIAL / NOT_RELEASED
+
+Task124/126/127/128. Consolidated Server is clean at 853aeb254bc383dc4f26bfd0a9b29043f5d06528
+on qoder/server-national-main-20261128; PR200 OPEN/MERGEABLE. Restored bounded egress behavior and
+isolated optional national fallback errors so they preserve valid primary results. Exact-SHA CI
+46096576432/46096571127 SUCCESS: unit 872 pass + 6 skip / 0 fail (878 total); integration 18 suites,
+90/90 pass; lint/typecheck/migrations/transaction/audit/image/Compose gates passed.
+
+Owned staging 3002 reports that exact SHA, clean source, build national-consolidated-20261128,
+instance fcbd297b-4886-4dfd-86e7-0df34c79da1c; readiness database/realtime/geocoder ok.
+First bounded live regression: 18 searches, all HTTP 200, 67 returned journeys, max 3 transfers,
+zero shape/chronology/duration/excluded-mode/unknown-fare/geometry findings; two negative controls
+HTTP 400 passed. Interpretation corrected: 10 of 12 short Kyiv mode-only searches returned direct
+WALK only, which is not a witness for the requested mode. Real transit witnesses were bus,
+trolleybus, Lviv tram/bus, intercity rail/bus/tram; longer Kyiv station→Pozniaky mode controls are
+being measured separately.
+
+Prior 89-search artifact stays tied to old SHA 3ad865e. Same-name wrong-oblast Lviv/Dnipro urban
+alternates are excluded from geographic claims; new controls use verified Lviv/Kyiv stations.
+Production untouched: 7777 has no listener, zrok HTTP 502; Browser E2E BLOCKED. Root PR25 verify
+blocked by private Admin clone 403. Separate CodeQL check reports alert #12 at OSRM URL construction;
+source currently validates coordinates and uses a configuration-owned host, no suppression made.
+Site gates, national completeness and release remain open.
+
 
 Task122, canonical Server d554ae9 (base 378eccb), isolated server-health-121. Live in-process proof
 (Node24.21.0+tsx): BIKE Lviv 37 real OSM stations (shared DB read-only) → SOURCE_GEOMETRY osrm-bike-route

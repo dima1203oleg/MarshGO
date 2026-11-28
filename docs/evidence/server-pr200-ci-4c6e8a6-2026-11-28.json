@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-11-28T02:40:44.906Z",
+  "repository": "dima1203oleg/MarshGO-Server",
+  "pr": 200,
+  "branch": "qoder/server-national-main-20261128",
+  "headSha": "4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5",
+  "prState": "OPEN",
+  "mergeable": "MERGEABLE",
+  "runs": [
+    {
+      "event": "push",
+      "runId": "46098352115",
+      "jobId": "140834867185",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/dima1203oleg/MarshGO-Server/actions/runs/46098352115"
+    },
+    {
+      "event": "pull_request",
+      "runId": "46098353761",
+      "jobId": "140834872824",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/dima1203oleg/MarshGO-Server/actions/runs/46098353761"
+    }
+  ],
+  "executionEvidence": {
+    "unit": {
+      "tests": 879,
+      "pass": 873,
+      "fail": 0,
+      "skipped": 6
+    },
+    "integrationLoggedInvocations": {
+      "tests": 93,
+      "pass": 93,
+      "fail": 0,
+      "skipped": 0
+    },
+    "otherPassedGates": [
+      "eslint",
+      "typecheck",
+      "migrations",
+      "transaction checks",
+      "npm audit --audit-level=high",
+      "production image build",
+      "image smoke",
+      "Compose lifecycle"
+    ],
+    "npmAuditModerateAdvisories": 14
+  },
+  "interpretation": "Counts were read from exact-SHA CI logs, not inferred from a green check. Six unit skips are opt-in tests; no integration test was skipped."
+}

@@ -1,0 +1,51 @@
+{
+  "verifiedAt": "2026-11-28T02:29:23.640Z",
+  "durationMs": 863,
+  "sources": [
+    "Київ — метро (перший/останній поїзд)",
+    "Київ — метро (інтервали руху)",
+    "Київ — метро (пересадкові вузли)",
+    "Київ — метро (години роботи станцій)"
+  ],
+  "routes": 6,
+  "stops": 52,
+  "trips": 2261,
+  "shapes": 6,
+  "calendars": 2,
+  "origin": "Вокзальна",
+  "destination": "Позняки",
+  "itineraries": 5,
+  "witness": {
+    "modes": [
+      "metro",
+      "metro"
+    ],
+    "transfers": 1,
+    "durationSeconds": 7947,
+    "fare": {
+      "priceMinor": 6000,
+      "priceMinMinor": 6000,
+      "priceMaxMinor": 6000,
+      "currency": "UAH",
+      "allocations": [
+        {
+          "priceMinor": 3000,
+          "currency": "UAH",
+          "fareProductId": "kyiv-communal-single-ride",
+          "includedByPreviousFare": false
+        },
+        {
+          "priceMinor": 3000,
+          "currency": "UAH",
+          "fareProductId": "kyiv-communal-single-ride",
+          "includedByPreviousFare": false
+        }
+      ],
+      "source": "city-tariff-registry"
+    },
+    "allSegmentsHaveGeometry": true,
+    "scheduleSemantics": [
+      "frequency_estimate"
+    ]
+  }
+}
