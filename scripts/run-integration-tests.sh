@@ -16,7 +16,7 @@ fi
 export E2E_SERVER_DIR="$PWD/.release/server-${SERVER_SHA}"
 export E2E_SERVER_PINNED_SHA="$SERVER_SHA"
 export API_TEST_DATABASE_URL="$DATABASE_URL"
-node ops/scripts/materialize-release.mjs
+node ops/scripts/materialize-release.mjs --server-only
 node scripts/run-e2e-server.mjs --preflight
 if [[ ! -f "$E2E_SERVER_DIR/node_modules/.package-lock.json" ]]; then
   npm ci --prefix "$E2E_SERVER_DIR" --no-audit --no-fund

@@ -10,6 +10,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const manifestPath = join(root, 'RELEASE_MANIFEST.json');
 const releaseRoot = join(root, '.release');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+const args = process.argv.slice(2);
+if (args.length > 1 || (args.length === 1 && args[0] !== '--server-only')) {
+  throw new Error(`Unknown materialization option: ${args.join(' ')}`);
+}
+const serverOnly = args[0] === '--server-only';
 const sha = (name) => {
   const value = manifest[name];
   if (!/^[a-f0-9]{40}$/.test(value ?? '')) throw new Error(`RELEASE_MANIFEST.json has invalid ${name}`);
@@ -74,10 +79,35 @@ function sha256File(path) {
 if (existsSync(releaseRoot)) assertRealDirectory(releaseRoot, 'release directory');
 mkdirSync(releaseRoot, { recursive: true });
 const serverSha = sha('server_sha');
+const server = checkout('server', 'MarshGO-Server', serverSha);
+if (serverOnly) {
+  installGeneratedFile(join(root, 'ops/docker/Dockerfile.server'), join(server, 'Dockerfile.marshgo'));
+  installGeneratedFile(join(root, 'ops/docker/server.dockerignore'), join(server, '.dockerignore'));
+  assertMaterializedWorktreeClean(
+    git(server, ['status', '--porcelain=v1', '--untracked-files=all']),
+    ['Dockerfile.marshgo', '.dockerignore'],
+    'Server',
+  );
+  const materialization = {
+    schemaVersion: 2,
+    mode: 'server-only',
+    source: { serverSha, integrationSha: sha('integration_sha') },
+    sourceTrees: {
+      server: {
+        generatedInputs: ['Dockerfile.marshgo', '.dockerignore'],
+        dockerfileSha256: sha256File(join(server, 'Dockerfile.marshgo')),
+        dockerignoreSha256: sha256File(join(server, '.dockerignore')),
+      },
+    },
+    pinnedSourceTreesClean: true,
+  };
+  writeFileSync(join(releaseRoot, 'materialized.json'), `${JSON.stringify(materialization, null, 2)}\n`);
+  process.stdout.write(`Materialized canonical Server for integration: ${serverSha}\n`);
+  process.exit(0);
+}
 const siteSha = sha('site_sha');
 const adminSha = sha('admin_sha');
 const partnerSha = sha('partner_sha');
-const server = checkout('server', 'MarshGO-Server', serverSha);
 const site = checkout('site', 'MarshGO-Site', siteSha);
 const admin = checkout('admin', 'MarshGO-Admin', adminSha);
 const partner = checkout('partner', 'MarshGO-Partner', partnerSha);

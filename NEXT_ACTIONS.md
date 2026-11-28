@@ -1,3 +1,21 @@
+## RESUME BLOCK 2026-11-28 07:29Z — Task119 server-only integration materialization locally verified; remote execution pending — PARTIAL / NOT_RELEASED
+
+Task119 removes the unnecessary private Admin/Partner dependency from native canonical Server integration.
+`materialize-release.mjs --server-only` validates only the immutable Server and integration pins, verifies the
+checkout, installs the generated Server Docker inputs and preserves the existing pinned-worktree cleanliness
+guard. It exits before reading or cloning Site/Admin/Partner. Full no-argument materialization still builds
+all four production repositories. CI now runs native integration before configuring the existing private
+portal token; later full portal build/E2E gates still require that token. No credential or test was bypassed.
+
+Red-first evidence: 27 tests = 23 pass + 4 expected failures before implementation. Focused green:
+30 tests = 30 pass + 0 fail + 0 skip, 1711.156625 ms. Full root suite on Node 24.21.0:
+299 tests = 298 pass + 0 fail + 1 skip, 3730.902208 ms. Targeted ESLint, root typecheck, shell/JS syntax
+and `git diff --check` pass. Functional tests execute the real materializer with offline Git and invalid
+Site/Admin/Partner pins, proving server-only isolation, unknown-option rejection and wrapper failure propagation.
+Publish this checkpoint to PR25 and require exact-SHA CI proof that native integration actually starts before
+any later private-portal 403. The old pinned Server `44f954b3` OTP fixture may remain a separate real failure;
+do not weaken it or call Task119 complete until remote execution is verified. Staging and production are untouched.
+
 ## RESUME BLOCK 2026-11-28 07:05Z — 600-pair matrix independently audited; probe/walking PASS, geometry/coverage PARTIAL — NOT_RELEASED
 
 Task139 completed all 25x24=600 directed searches against stable staging `4c6e8a6`, instance

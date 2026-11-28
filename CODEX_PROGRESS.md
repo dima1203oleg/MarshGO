@@ -1,3 +1,17 @@
+## 2026-11-28 07:29Z — QODER: Task119 server-only integration materialization locally verified — PARTIAL / NOT_RELEASED
+
+Root integration no longer materializes Site/Admin/Partner. New `--server-only` mode clones/verifies only the
+immutable manifest Server SHA, preserves generated-input and pinned-worktree cleanliness checks, and exits
+before validating the other repository pins. Full production materialization remains unchanged. CI configures
+private portal access only after native canonical integration; later portal build/E2E still requires the token.
+No credential bypass, test weakening or production change was introduced.
+
+Red-first: 27 tests, 23 pass, 4 expected failures. Focused green: 30/30 pass, 0 skip, 1711.156625 ms.
+Full root Node 24.21.0 suite: 299 tests, 298 pass, 0 fail, 1 skip, 3730.902208 ms. Targeted ESLint, root
+typecheck, shell/JS syntax and diff checks pass. Exact-SHA remote CI must now prove native integration executes;
+a subsequent private-portal 403 or old pinned Server OTP-fixture failure remains separate and must be reported.
+Task119 stays in_progress pending that evidence. Product PARTIAL / NOT_RELEASED.
+
 ## 2026-11-28 07:05Z — QODER: independent acceptance of 600 directed national probes — PARTIAL / NOT_RELEASED
 
 Task139 matrix execution is complete on staging `4c6e8a6` with stable runtime identity, one positive
