@@ -1,4 +1,72 @@
-## RESUME BLOCK 2026-11-28 02:43Z — Kyiv official metro GIS restored; Server 4c6e8a6 CI/runtime; admin activation blocker
+## RESUME BLOCK 2026-11-28 05:52Z — walk-aware matrix PASSED; Server PR200 2fa5900 CI in progress — PARTIAL / NOT_RELEASED
+
+Task124/126/128/135/136/137. Server integration branch
+`qoder/server-national-main-20261128` is clean at
+`2fa5900697034d54f6b014964eab35eeabc81d48`; PR200 OPEN/MERGEABLE at that exact head.
+Protected Server main remains `378eccbdd320ff5ddf2491dd9bc613b55237f998`.
+`2fa5900` adds fail-closed production validation of `BIKING_ROUTING_URLS` through the same
+bbox/HTTPS/private-network/credential rules as walking graphs. No router endpoint or default was
+invented. Local gates: config + walking + micromobility tests 53/53 pass, typecheck, targeted ESLint
+and `git diff --check` pass. Exact-SHA push CI `46113970169` and PR CI `46113974276` are IN_PROGRESS;
+do not claim green until logs prove execution.
+
+Task136 preserved all three live artifacts without manual historical edits. The first run had 29
+HTTP 400 responses, one failed negative control, null station references and wrong-oblast alternates;
+it is not acceptance even though its process exited 0. After station-fallback/cleanup, coordinates
+bias, local-alternate and fail-closed acceptance fixes, repaired v1 had 91 requests, 0 errors and
+2/2 negative controls. Semantic review found 10 responses containing direct WALK only; v1 therefore
+overstated `nonempty` and requested-mode coverage. A separate walk-aware v2 rerun completed against
+stable staging `4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5`, build
+`national-consolidated-4c6e8a6-20261128`, instance
+`8d7d63ed-2f70-4b96-ba79-b62ea4b00713`:
+
+- 25 administrative units attempted; Crimea/Sevastopol explicitly not routed under current policy.
+- 91 requests total: 89 successful searches (29 transit-nonempty, 10 WALK-only, 50 empty) plus
+  two negative-control requests; 0 HTTP/response errors.
+- 111 journeys total, 97 with at least one transit segment; neither number is requested-mode coverage.
+- 36 mode controls, only 3 requested-mode witnesses: Kyiv BUS, Kyiv TROLLEYBUS, Kyiv→Lviv RAIL.
+- 23 intercity corridors, 5 strategies, 24 urban controls, 2/2 negative controls, no contract findings.
+- Observed transit families: BUS, RAIL, TRAM, TROLLEYBUS; maximum three transfers.
+- `acceptanceStatus=PASSED` covers harness contract and runtime identity only, not national coverage.
+
+Evidence: `docs/evidence/national-segment-matrix-2026-11-28-4c6e8a6.json`,
+`docs/evidence/national-segment-matrix-2026-11-28-4c6e8a6-corrected.json` and
+`docs/evidence/national-segment-matrix-2026-11-28-4c6e8a6-corrected-v2.json`.
+The 702 directed inter-oblast matrix and Browser E2E were not completed. Staging still runs `4c6e8a6`,
+not `ac40c876`, `216b011` or `2fa5900`; six Kyiv metro sources remain disabled pending authorized admin
+activation; Odesa/Ivano foot/bike graph configuration and Odesa transit credentials remain absent;
+production 7777/zrok, root private Admin clone 403 and CodeQL alert #12 remain unresolved blockers.
+Product status PARTIAL / NOT_RELEASED.
+
+## RESUME BLOCK 2026-11-28 05:27Z — Server PR200 216b011 CI GREEN; Task136 matrix rerun in progress — PARTIAL / NOT_RELEASED
+
+Task124/126/128/134/135/136. Server integration `qoder/server-national-main-20261128` is clean at
+`216b01148e7bad6d427777d988dcd277d1d4ef38`; PR200 is OPEN/MERGEABLE at that exact head.
+Protected Server main remains `378eccbdd320ff5ddf2491dd9bc613b55237f998`. `ac40c876` restores only
+bounded interior `timepoint=0` calls; `216b011` rejects scheduled/effective `arrival <= departure`
+in direct search, both projections, graph demand, omitted-leg diagnostics and final path acceptance,
+while retaining positive-duration repeated-stop loops.
+
+Exact-SHA CI `46111173145` (PR) and `46111168564` (push) SUCCESS. Logs prove 893 unit tests =
+887 pass + 6 opt-in skip + 0 fail and explicitly execute all three zero-duration regressions.
+Local adjacent GTFS tests 120/120, projection tests 4/4, typecheck and targeted lint passed.
+Official Ivano-Frankivsk archive SHA-256 `2f267dd518669a151c845102b98b4f562e663e35ca182e1b986207da59874e46`:
+46,830 retained calls including 40,008 interpolated; direct control returns 8/8 positive-duration
+journeys, with the prior degenerate route-51 candidate absent. This is parser evidence, not staging
+acceptance of `216b011`.
+
+Task136 scratch harness fixes pass syntax and functional negative/positive controls: stale urban
+`center-alternate` records are removed when a station exists, and equal arrival/departure is invalid.
+A fresh serial matrix is running against owned staging `4c6e8a6`, instance
+`8d7d63ed-2f70-4b96-ba79-b62ea4b00713`, into a separate artifact; the historical `3ad865e` matrix is
+not manually rewritten. `/readyz` at 05:26:59Z reports database/realtime connected and geocoder ok.
+Do not claim the new matrix complete until its summary and runtime stability are verified.
+
+Blockers unchanged: staging has not loaded `216b011`; six Kyiv metro sources remain disabled pending
+an authorized staging admin; Odesa/Ivano foot/bike graph configuration remains absent; production
+7777 and zrok are untouched, so Qoder Browser E2E is BLOCKED; root private Admin clone 403 and
+CodeQL alert #12 remain unresolved. Product status PARTIAL / NOT_RELEASED.
+
 
 Task124/126/128. Server integration branch qoder/server-national-main-20261128 is clean at
 4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5; PR200 OPEN/MERGEABLE at that exact head. Protected

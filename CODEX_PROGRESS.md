@@ -1,3 +1,54 @@
+## 2026-11-28 05:52Z — QODER: walk-aware national matrix + fail-closed bicycle router config 2fa5900 — PARTIAL / NOT_RELEASED
+
+Task124/126/128/135/136/137. Server PR200 head is
+`2fa5900697034d54f6b014964eab35eeabc81d48`, OPEN/MERGEABLE, clean worktree. The new commit applies
+shared production bbox/URL validation to `BIKING_ROUTING_URLS`, preserves walking behavior and invents
+no Odesa/Ivano endpoint. Config/walking/micromobility gates 53/53, typecheck, targeted ESLint and
+`git diff --check` passed. Exact-SHA CI `46113970169` (push) and `46113974276` (PR) are IN_PROGRESS;
+prior `216b011` CI remains green with 893 unit tests = 887 pass + 6 opt-in skip + 0 fail.
+
+Task136 fixes are function-tested and live-proven on stable staging `4c6e8a6`: stale station-node
+`center-alternate` records no longer suppress reruns; chronology rejects `arrival <= departure`;
+geocoder bias reads `coordinates:[lon,lat]`; same-name alternates must be within 0.5 degrees; known
+Kyiv/Lviv/Dnipro stations are restored; acceptance fails on missing requests, HTTP errors, failed
+negative controls or changed runtime. The initial artifact with 29 HTTP 400s and one failed negative
+control is preserved and explicitly not accepted. Repaired v1 passed the contract but counted direct
+WALK as nonempty, so it is retained only as historical evidence.
+
+Separate walk-aware v2 completed in 158 seconds: 25 units attempted, 89 successful searches plus
+two negative-control requests (91 total), 29 transit-nonempty, 10 WALK-only, 50 empty, 0 response
+errors, 2/2 negative controls, no findings and identical runtime
+before/after. It contains 111 journeys, 97 with transit, but only 3/36 requested-mode witnesses
+(Kyiv BUS, Kyiv TROLLEYBUS, Kyiv→Lviv RAIL). BUS/RAIL/TRAM/TROLLEYBUS were observed, up to three
+transfers. Harness acceptance is not national coverage; the 702 directed matrix and Browser E2E
+remain NOT_TESTED. Metro admin authorization, Odesa/Ivano graph config, Odesa transit access,
+production 7777/zrok, private Admin clone 403 and CodeQL #12 remain blockers. PARTIAL / NOT_RELEASED.
+
+## 2026-11-28 05:27Z — QODER: zero-duration GTFS rejection 216b011 + exact-SHA CI; matrix harness correction — PARTIAL / NOT_RELEASED
+
+Task134/135/136. PR200 head `216b01148e7bad6d427777d988dcd277d1d4ef38`, OPEN/MERGEABLE, clean
+Server worktree. `ac40c876` restores bounded interior `timepoint=0` calls without endpoint
+extrapolation. `216b011` applies strict positive duration to scheduled and effective times across
+direct search, graph projection/demand, omitted-beyond-window accounting and final path acceptance.
+Repeated stop IDs remain valid when the loop has positive duration; repeated calls count separately
+for graph demand.
+
+Local gates: six-file adjacent GTFS suite 120/120, projection suite 4/4, typecheck and targeted
+ESLint passed. Exact-SHA CI `46111173145` / `46111168564` SUCCESS: 893 unit tests, 887 pass,
+0 fail, 6 opt-in skip; logs explicitly execute all new regressions. Lint, typecheck, migrations,
+transaction, integration, audit, image and Compose gates passed. Official Ivano archive
+`2f267dd518669a151c845102b98b4f562e663e35ca182e1b986207da59874e46` retains 46,830 calls,
+40,008 interpolated; live direct control has 8/8 positive-duration journeys and no degenerate
+route-51 candidate. Historical 89-search evidence remains tied to its recorded runtime.
+
+Matrix harness root cause confirmed: node alternates were cleared but old `center-alternate` urban
+records survived, so `hasDone` suppressed corrected station searches. Scratch normalization now
+removes only station-node stale alternates and records an incident; chronology rejects
+`arrival <= departure`. Syntax plus functional regressions pass, including positive control and
+idempotent normalization. Fresh matrix execution on staging `4c6e8a6` is in progress in a separate
+artifact; no historical JSON is manually edited. Staging/admin/browser/root CI/CodeQL blockers
+remain. PARTIAL / NOT_RELEASED.
+
 ## 2026-11-28 02:43Z — QODER: Kyiv metro official GIS recovery + Server 4c6e8a6 — PARTIAL / NOT_RELEASED
 
 Task124/126/128. Server PR200 head is 4c6e8a6c15f6597cc26c04354bbd4a2c2fbb9ae5,
