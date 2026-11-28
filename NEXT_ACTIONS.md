@@ -1,4 +1,4 @@
-## RESUME BLOCK 2026-11-28 08:38Z — Task120 scooter health and PostgreSQL regression published at Server 85d7294; exact-SHA CI pending — PARTIAL / NOT_RELEASED
+## RESUME BLOCK 2026-11-28 08:48Z — Task120 scooter health and PostgreSQL regression verified end-to-end; full CI blocked by private Admin 403 — PARTIAL / NOT_RELEASED
 
 Correction to the previous summary: PR194 was still OPEN and its healthy-only change was absent from PR200 HEAD
 `95bc341`. The exact production scooter query on PostgreSQL 17.5 reproduced the defect: `degraded` returned one
@@ -13,14 +13,27 @@ not a production SQL failure. Commit `85d7294` gives the suite a dedicated opt-i
 the mandatory native integration runner. Negative control with only the general CI variable: 1 expected skip;
 real PostgreSQL opt-in: 1/1 pass, 0 skip, 15 scenarios (192.390334 ms). Full Server Node 24.21.0 suite under
 the general CI database variable: 905 tests = 898 pass + 0 fail + 7 opt-in skips (19834.548208 ms). Changed-file
-lint, full TypeScript, shell syntax and diff checks pass. Exact-SHA Server CI `46126628123` / `46126632063`
-is in progress; it must prove the PostgreSQL suite executes after migrations.
+lint, full TypeScript, shell syntax and diff checks pass.
 
-Root active pin is `85d7294`; historical manifest entries remain immutable. Root Node 24.21.0 gates pass:
-focused manifest/materialization contracts 30/30 (1641.428958 ms); full suite 299 tests = 298 pass + 0 fail +
-1 opt-in skip (3042.4485 ms); full lint, typecheck and diff checks. Root publication and exact-SHA integration
-proof remain pending. Staging remains `4c6e8a6`, production 7777/zrok are untouched, and live rental inventory,
-road geometry and Qoder browser acceptance remain open.
+Server exact-SHA CI `46126628123` / `46126632063` is SUCCESS. Its logs prove the unit phase skipped the suite,
+then after migrations `scooter-catalog` executed 1 test = 1 pass + 0 fail/cancelled/skipped (170.801096 ms),
+including the exact production PostgreSQL query (55.330205 ms). The native runner executed all 19 suites / 91
+tests and the production API image build/smoke/Compose lifecycle passed. Task120 is VERIFIED at Server
+`85d7294`; protected Server main is unchanged.
+
+Root `8630dd06a7cbe2abc8dc55387ea627916dc3500e` pins that exact SHA and is published to both PR25 branches.
+Root Node 24.21.0 gates pass: focused manifest/materialization contracts 30/30 (1641.428958 ms); full suite
+299 tests = 298 pass + 0 fail + 1 opt-in skip (3042.4485 ms); full lint, typecheck and diff checks. Root
+exact-SHA CI `46126873395` proves Server-only materialization cloned `85d7294`; the scooter PostgreSQL test
+passed 1/1, 0 fail/cancelled/skipped (56.842964 ms; suite 203.866574 ms), and the runner explicitly reported
+`integration suite 'scooter-catalog' executed 1 test(s).` Lint, typecheck, unit, the complete native integration
+step, build and bundle passed. Security runs `46126873346`, `46126868387`, `46126868382` are SUCCESS.
+
+Full four-repository materialization then failed only on the existing private `MarshGO-Admin` clone HTTP 403,
+so Docker, Playwright, pinned Site browser build, E2E and cross-browser gates were skipped. No credential was
+bypassed and no test was weakened. Historical manifest entries remain immutable. Staging remains `4c6e8a6`,
+production 7777/zrok are untouched, and live rental inventory, road geometry and Qoder browser acceptance
+remain separate open gates. Product PARTIAL / NOT_RELEASED.
 
 ## RESUME BLOCK 2026-11-28 07:51Z — Task141 canonical Server pin and realtime integration verified; private Admin 403 remains — PARTIAL / NOT_RELEASED
 
