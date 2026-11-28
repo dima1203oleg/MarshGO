@@ -1,4 +1,4 @@
-## RESUME BLOCK 2026-11-28 05:52Z — walk-aware matrix PASSED; Server PR200 2fa5900 CI in progress — PARTIAL / NOT_RELEASED
+## RESUME BLOCK 2026-11-28 05:56Z — walk-aware matrix PASSED; Server PR200 2fa5900 CI GREEN — PARTIAL / NOT_RELEASED
 
 Task124/126/128/135/136/137. Server integration branch
 `qoder/server-national-main-20261128` is clean at
@@ -7,8 +7,9 @@ Protected Server main remains `378eccbdd320ff5ddf2491dd9bc613b55237f998`.
 `2fa5900` adds fail-closed production validation of `BIKING_ROUTING_URLS` through the same
 bbox/HTTPS/private-network/credential rules as walking graphs. No router endpoint or default was
 invented. Local gates: config + walking + micromobility tests 53/53 pass, typecheck, targeted ESLint
-and `git diff --check` pass. Exact-SHA push CI `46113970169` and PR CI `46113974276` are IN_PROGRESS;
-do not claim green until logs prove execution.
+and `git diff --check` pass. Exact-SHA push CI `46113970169` and PR CI `46113974276` SUCCESS:
+logs prove 896 unit tests = 890 pass + 6 opt-in skip + 0 fail, explicitly execute all three bicycle
+config regressions, and pass typecheck/lint plus the remaining workflow gates.
 
 Task136 preserved all three live artifacts without manual historical edits. The first run had 29
 HTTP 400 responses, one failed negative control, null station references and wrong-oblast alternates;

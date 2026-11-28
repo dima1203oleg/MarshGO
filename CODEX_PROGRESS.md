@@ -4,8 +4,10 @@ Task124/126/128/135/136/137. Server PR200 head is
 `2fa5900697034d54f6b014964eab35eeabc81d48`, OPEN/MERGEABLE, clean worktree. The new commit applies
 shared production bbox/URL validation to `BIKING_ROUTING_URLS`, preserves walking behavior and invents
 no Odesa/Ivano endpoint. Config/walking/micromobility gates 53/53, typecheck, targeted ESLint and
-`git diff --check` passed. Exact-SHA CI `46113970169` (push) and `46113974276` (PR) are IN_PROGRESS;
-prior `216b011` CI remains green with 893 unit tests = 887 pass + 6 opt-in skip + 0 fail.
+`git diff --check` passed. Exact-SHA CI `46113970169` (push) and `46113974276` (PR) SUCCESS:
+logs prove 896 unit tests = 890 pass + 6 opt-in skip + 0 fail and explicitly execute all three bicycle
+config regressions. Prior `216b011` CI remains green with 893 unit tests = 887 pass + 6 opt-in skip
++ 0 fail.
 
 Task136 fixes are function-tested and live-proven on stable staging `4c6e8a6`: stale station-node
 `center-alternate` records no longer suppress reruns; chronology rejects `arrival <= departure`;
