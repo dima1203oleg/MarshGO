@@ -1,3 +1,37 @@
+## RESUME BLOCK 2026-11-28 06:24Z — OSRM SSRF fix published; corridor and truncation audits complete — PARTIAL / NOT_RELEASED
+
+Task138/139/140. Read-only candidate audit found intentional bounded guards, not proof of a GTFS defect:
+carpool/feed/community/transit/walk/GTFS graph and search caps all feed the aggregate
+`candidateGenerationTruncated` flag. Do not raise budgets blindly; a later diagnostics change should
+retain per-source truncation reasons and preserve strategy witnesses/unknown-fare semantics.
+
+Read-only diagnosis of six empty corridors completed without tests or runtime mutation. Sumy→Kyiv is a
+dated-direction data gap: the accepted rail mirror has the nearest stop 1743 m away but its sole active
+2026-11-28 trip is Kyiv→Sumy, not the requested direction. Zhytomyr/Chernihiv/Kherson static hubs are
+not accepted feed stops (nearest current rail stops 42,485/68,989/143,038 m). Odesa has usable mirror
+trips/stops but canonical rights are unconfirmed and the official API returns 401. Dnipro's rail stop is
+2269 m from the center, beyond the 2 km urban fallback, while municipal data is GPS-only. These remain
+data/authorization blockers; no route, feed, stop or geometry was invented.
+
+CodeQL #12 fix is published at canonical Server `95bc34180161d7b68a8a60b1282cd92a88b891e8`
+(PR200) and root `5ded23e1dd4d8f2428dda548cc0ed47bbc23a6ae` (PR25). The transport now rejects
+non-HTTP(S), credential-bearing, query and fragment bases, encodes numeric waypoint components, then
+assigns the pathname below the configured prefix. Host policy and route semantics are unchanged.
+Red-first canonical regressions failed 2/6 before the fix; after: 6/6 pass. Root routing 4/4 pass;
+Server and root typecheck pass; Server full lint and root targeted ESLint pass. PR200 exact-SHA CI
+runs `46116310587`/`46116315935` are SUCCESS: logs prove 899 unit tests = 893 pass + 0 fail + 6 opt-in
+skip and explicitly execute all three OSRM regressions. PR25 Security run `46116369596` is SUCCESS
+(Gitleaks + CodeQL); CodeQL #12 now reports `most_recent_instance.state=fixed`, and the open
+`js/request-forgery` alert list is empty. No suppression/dismissal was used. PR25 CI `46116369637`
+executed 289 unit tests = 288 pass + 0 fail + 1 skip, including the new routing regression, and passed
+lint/typecheck, but remains FAILURE because cloning private `MarshGO-Admin` returns HTTP 403 at
+`materialize-release.mjs:43`; this is an external access blocker, not a product-test failure.
+
+Task139's separate 25×24=600 directed-pair matrix is still running serially against staging `4c6e8a6`.
+Its positive control passed, but completion, controls, runtime stability and response findings remain
+unverified. Do not commit or accept the in-progress artifact. Staging has not loaded `95bc341`;
+production 7777/zrok and Browser E2E remain untouched/BLOCKED. Product status PARTIAL / NOT_RELEASED.
+
 ## RESUME BLOCK 2026-11-28 05:56Z — walk-aware matrix PASSED; Server PR200 2fa5900 CI GREEN — PARTIAL / NOT_RELEASED
 
 Task124/126/128/135/136/137. Server integration branch

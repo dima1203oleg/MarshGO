@@ -1,3 +1,28 @@
+## 2026-11-28 06:24Z — QODER: OSRM SSRF boundary fix + empty-corridor/truncation audits — PARTIAL / NOT_RELEASED
+
+Task140 published canonical Server `95bc34180161d7b68a8a60b1282cd92a88b891e8` to PR200 and root
+`5ded23e1dd4d8f2428dda548cc0ed47bbc23a6ae` to the actual PR25 head branch
+`qoder/carpool-5-20261113`. OSRM base URLs now fail closed unless HTTP(S), credential-free and without
+query/fragment; finite WGS84 numbers are encoded before pathname assignment. Red-first tests failed
+2/6 before the fix, then canonical 6/6 and root 4/4 passed. Server/root typecheck, Server full lint and
+root targeted ESLint passed. PR200 exact-SHA runs `46116310587`/`46116315935` are SUCCESS: 899 unit
+tests = 893 pass + 0 fail + 6 opt-in skip, with all three OSRM regressions explicitly executed. PR25
+Security `46116369596` is SUCCESS; CodeQL #12 reports `most_recent_instance.state=fixed` and the open
+`js/request-forgery` list is empty. No suppression was added. PR25 CI `46116369637` executed 289 unit
+tests = 288 pass + 0 fail + 1 skip, including the new routing regression, and passed lint/typecheck;
+its integration step remains BLOCKED by private `MarshGO-Admin` clone HTTP 403, not a product failure.
+
+Task138 audit completed read-only: aggregate truncation combines intentional carpool, GTFS feed/graph/
+search, walk, community and transit-pool limits. It does not identify GTFS as the sole cause or justify
+raising caps. Preserve bounded strategy witnesses and unknown-fare behavior; add per-source diagnostics
+only as a separate reviewed change.
+
+Six-corridor diagnosis completed read-only. Sumy→Kyiv lacks an accepted outbound trip on the tested
+date; Zhytomyr/Chernihiv/Kherson hubs are absent from accepted feed stop sets; Odesa mirror rights are
+unconfirmed/official API 401; Dnipro center→station exceeds the urban fallback and has GPS-only municipal
+data. No staging mutation, test execution or fabricated coverage. The 600-pair matrix continues on
+`4c6e8a6`; final acceptance and Browser E2E remain pending. PARTIAL / NOT_RELEASED.
+
 ## 2026-11-28 05:52Z — QODER: walk-aware national matrix + fail-closed bicycle router config 2fa5900 — PARTIAL / NOT_RELEASED
 
 Task124/126/128/135/136/137. Server PR200 head is
