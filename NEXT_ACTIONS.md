@@ -1,3 +1,27 @@
+## RESUME BLOCK 2026-11-28 08:38Z — Task120 scooter health and PostgreSQL regression published at Server 85d7294; exact-SHA CI pending — PARTIAL / NOT_RELEASED
+
+Correction to the previous summary: PR194 was still OPEN and its healthy-only change was absent from PR200 HEAD
+`95bc341`. The exact production scooter query on PostgreSQL 17.5 reproduced the defect: `degraded` returned one
+provider. The healthy-only predicate passed all 15 temporary shadow-table scenarios, including eligibility,
+operator/network joins, `ANY(text[])`, JSON bbox extraction and rollback; shared counts stayed 86/7/4.
+
+Server PR200 HEAD `85d72940f439da32018cbf554685aad2e9aadcc4` contains the one-line production alignment and
+SQLite/PostgreSQL regressions. Red-first PostgreSQL failed on degraded (`1 !== 0`). Initial CI runs
+`46125759337` and `46125755368` both failed in the unit phase because the new test used the general
+`API_TEST_DATABASE_URL` before CI migrations, producing PostgreSQL `42P01`; this was a test-activation defect,
+not a production SQL failure. Commit `85d7294` gives the suite a dedicated opt-in variable, explicitly set by
+the mandatory native integration runner. Negative control with only the general CI variable: 1 expected skip;
+real PostgreSQL opt-in: 1/1 pass, 0 skip, 15 scenarios (192.390334 ms). Full Server Node 24.21.0 suite under
+the general CI database variable: 905 tests = 898 pass + 0 fail + 7 opt-in skips (19834.548208 ms). Changed-file
+lint, full TypeScript, shell syntax and diff checks pass. Exact-SHA Server CI `46126628123` / `46126632063`
+is in progress; it must prove the PostgreSQL suite executes after migrations.
+
+Root active pin is `85d7294`; historical manifest entries remain immutable. Root Node 24.21.0 gates pass:
+focused manifest/materialization contracts 30/30 (1641.428958 ms); full suite 299 tests = 298 pass + 0 fail +
+1 opt-in skip (3042.4485 ms); full lint, typecheck and diff checks. Root publication and exact-SHA integration
+proof remain pending. Staging remains `4c6e8a6`, production 7777/zrok are untouched, and live rental inventory,
+road geometry and Qoder browser acceptance remain open.
+
 ## RESUME BLOCK 2026-11-28 07:51Z — Task141 canonical Server pin and realtime integration verified; private Admin 403 remains — PARTIAL / NOT_RELEASED
 
 Task141 changes only the top-level `RELEASE_MANIFEST.json` Server pin from stale `44f954b3` to reviewed

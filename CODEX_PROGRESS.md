@@ -1,3 +1,20 @@
+## 2026-11-28 08:38Z — QODER: Task120 scooter catalog health and PostgreSQL regression published; pre-migration CI activation fixed — PARTIAL / NOT_RELEASED
+
+PR194 was still OPEN and absent from PR200 HEAD `95bc341`; exact PostgreSQL execution reproduced one incorrectly
+advertised degraded provider. The healthy-only candidate passed 15 temporary shadow-table scenarios and kept
+shared counts 86/7/4 after rollback. Server PR200 HEAD `85d72940f439da32018cbf554685aad2e9aadcc4` now carries
+the production alignment, SQLite regression and native PostgreSQL regression. Red-first PostgreSQL failed on
+degraded (`1 !== 0`). Initial exact-SHA CI `46125759337` / `46125755368` both failed at `npm test` with `42P01`:
+the new test consumed general `API_TEST_DATABASE_URL` before CI migrations. Commit `85d7294` fixes activation
+with `SCOOTER_CATALOG_TEST_DATABASE_URL`, explicitly supplied by the mandatory integration runner. General-env
+negative control skipped 1/1 as intended; real PostgreSQL opt-in passed 1/1, 0 skip, 15 scenarios in
+192.390334 ms. Full Server Node 24.21.0 suite under the general CI database variable: 905 tests = 898 pass +
+0 fail + 7 opt-in skips, 19834.548208 ms; changed-file lint, full TypeScript, shell and diff checks pass.
+Exact-SHA Server CI `46126628123` / `46126632063` is in progress. Root active pin is `85d7294`; focused root
+contracts 30/30 (1641.428958 ms), full 299 tests = 298 pass + 0 fail + 1 skip (3042.4485 ms), full lint,
+typecheck and diff checks pass. Root publication and canonical integration execution proof remain pending.
+Staging/production and live inventory/geometry/Qoder browser gates are unchanged. Product PARTIAL / NOT_RELEASED.
+
 ## 2026-11-28 07:51Z — QODER: pinned Server 95bc341 realtime integration verified; Admin 403 remains external — PARTIAL / NOT_RELEASED
 
 Task141 advances only the active root `server_sha` from `44f954b3` to
