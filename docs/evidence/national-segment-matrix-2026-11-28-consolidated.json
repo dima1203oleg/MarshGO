@@ -1,7 +1,7 @@
 {
-  "harness": "qoder-national-segment-matrix-v3-road-geometry-guard",
+  "harness": "qoder-national-segment-matrix-v4-station-preferred",
   "startedAt": "2026-11-28T01:27:56.444Z",
-  "completedAt": "2026-11-28T01:32:11.997Z",
+  "completedAt": "2026-11-28T01:43:39.097Z",
   "expectedServerSha": "3ad865e51d8dc0b8a1878d299204f2d82329c8b9",
   "departureAt": "2026-11-28T12:00:00.000Z",
   "status": "complete",
@@ -13,7 +13,8 @@
     "Crimea and Sevastopol are geocoded only and not routed.",
     "Donetsk and Luhansk use non-occupied oblast-city candidates; no operational claim is made.",
     "External geocoder 503 fallbacks use only existing repository references; confidence and source are retained per node.",
-    "Approximate city references and static hubs are not represented as geocoded stations or feed stops."
+    "Approximate city references and static hubs are not represented as geocoded stations or feed stops.",
+    "Urban controls prefer a station reference; an alternate is used and labeled only when no station is available."
   ],
   "runtimeBefore": {
     "service": "MarshGO-Server",
@@ -1944,7 +1945,7 @@
   "urban": [
     {
       "id": "urban:kyiv:center-station",
-      "status": "empty",
+      "status": "nonempty",
       "http": 200,
       "input": {
         "origin": {
@@ -1956,12 +1957,14 @@
           "providerId": "r:421866"
         },
         "destination": {
-          "name": "Київ, Прибузька сільська громада",
+          "name": "Вокзальна площа, Київ",
           "coordinates": [
-            31.0179572,
-            47.8671228
+            30.4907708,
+            50.4406219
           ],
-          "providerId": "n:337667657"
+          "providerId": "w:1326134749",
+          "confidence": "PREVIOUS_VERIFIED_GEOCODE_REFERENCE",
+          "source": "docs/evidence/national-segment-matrix-2026-11-27.json:/nodes/kyiv/station"
         },
         "departureAt": "2026-11-28T12:00:00.000Z",
         "passengers": 1,
@@ -1997,21 +2000,22 @@
         "kyiv"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:33.585Z",
-      "completedAt": "2026-11-28T01:28:35.114Z",
-      "wallMs": 1528,
-      "candidateCount": 0,
-      "returnedCount": 0,
-      "paretoCount": 0,
+      "startedAt": "2026-11-28T01:43:20.565Z",
+      "completedAt": "2026-11-28T01:43:23.030Z",
+      "wallMs": 2465,
+      "candidateCount": 69,
+      "returnedCount": 5,
+      "paretoCount": 5,
       "availableStrategies": [
         "BALANCED",
-        "FASTEST"
+        "FASTEST",
+        "CHEAPEST"
       ],
       "partial": true,
       "partialReasons": [
+        "candidate_generation_truncated",
         "provider_error",
-        "unsupported_preference",
-        "no_stop_within_walking_distance"
+        "unsupported_preference"
       ],
       "blockedProviders": [
         "transportType:marshrutka:no-routed-provider-in-corridor",
@@ -2021,29 +2025,534 @@
         "transportType:scooter:no-routed-provider-in-corridor",
         "transportType:carsharing:no-routed-provider-in-corridor",
         "transportType:transfer:no-routed-provider-in-corridor",
-        "door-to-door-walking:local-distance-cap-exceeded",
         "walking-transfers-between-unmatched-stops",
         "community-intermediate-pickup:requires-explicit-driver-approved-stop",
         "micromobility:bike:no-eligible-rental-trip"
       ],
       "providerErrors": [
-        "Київське метро: Київські джерела станцій, геометрії, розкладу або пересадок не зареєстровані чи вимкнені"
+        "Київське метро: Київські джерела станцій, геометрії, розкладу або пересадок не зареєстровані чи вимкнені",
+        "Частину варіантів відхилено: фактичний час або відстань пішохідного шляху не дозволяє здійснити маршрут."
       ],
       "gtfsTruncation": {
         "stopSelection": false,
         "candidateGraph": false,
         "searchBudget": false,
         "searchStepLimit": false,
-        "candidatePoolLimit": false,
-        "candidateSampling": false,
-        "responsePage": false
+        "candidatePoolLimit": true,
+        "candidateSampling": true,
+        "responsePage": true
       },
-      "candidateGenerationTruncated": false,
-      "itineraries": [],
+      "candidateGenerationTruncated": true,
+      "itineraries": [
+        {
+          "id": "2154a113-8965-41d0-904a-fca149aafd72",
+          "modes": [
+            "WALK"
+          ],
+          "transitModes": [],
+          "departureAt": "2026-11-28T12:00:00.000Z",
+          "arrivalAt": "2026-11-28T12:38:02.000Z",
+          "transfers": 0,
+          "priceStatus": "LOCKED",
+          "totalPriceMinor": 0,
+          "strategy": "BALANCED",
+          "recommendedStrategies": [
+            "BALANCED",
+            "FASTEST",
+            "CHEAPEST"
+          ],
+          "strategyRanks": {
+            "BALANCED": 2,
+            "FASTEST": 1,
+            "CHEAPEST": 1
+          },
+          "walkLegs": 1,
+          "walkWithGeometry": 1,
+          "estimatedWalkWithGeometry": 0,
+          "transitWithoutGeometry": 0,
+          "legs": [
+            {
+              "id": "b7bf9ed9-09af-4dc8-914d-99886226809c",
+              "mode": "WALK",
+              "transportType": "walk",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:00:00.000Z",
+              "arrivalAt": "2026-11-28T12:38:02.000Z",
+              "distanceMeters": 3160,
+              "priceMinor": 0,
+              "priceStatus": "LOCKED",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 183,
+              "routeAccuracy": "SOURCE_GEOMETRY"
+            }
+          ],
+          "findings": []
+        },
+        {
+          "id": "5b2b0d8e-b49c-4648-9853-21b88b903a2b",
+          "modes": [
+            "WALK",
+            "BUS",
+            "WALK"
+          ],
+          "transitModes": [
+            "BUS"
+          ],
+          "departureAt": "2026-11-28T12:00:00.000Z",
+          "arrivalAt": "2026-11-28T12:48:10.000Z",
+          "transfers": 0,
+          "priceStatus": "ESTIMATED",
+          "totalPriceMinor": 3000,
+          "strategy": "BALANCED",
+          "recommendedStrategies": [
+            "BALANCED",
+            "FASTEST",
+            "CHEAPEST"
+          ],
+          "strategyRanks": {
+            "BALANCED": 1,
+            "FASTEST": 2,
+            "CHEAPEST": 2
+          },
+          "walkLegs": 2,
+          "walkWithGeometry": 2,
+          "estimatedWalkWithGeometry": 0,
+          "transitWithoutGeometry": 0,
+          "legs": [
+            {
+              "id": "b5a968d2-ac6f-4f5f-8ada-e7df32816d2a",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:00:00.000Z",
+              "arrivalAt": "2026-11-28T12:11:23.000Z",
+              "distanceMeters": 949,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 35,
+              "routeAccuracy": null
+            },
+            {
+              "id": "8c2af50f-c855-4de7-8e5c-799377f2f073",
+              "mode": "BUS",
+              "transportType": "bus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "24",
+              "departureAt": "2026-11-28T12:35:00.000Z",
+              "arrivalAt": "2026-11-28T12:47:00.000Z",
+              "distanceMeters": 2541,
+              "priceMinor": 3000,
+              "priceStatus": "ESTIMATED",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 10,
+              "routeAccuracy": null
+            },
+            {
+              "id": "01832346-9c3d-4f42-bddb-7b698c12b3db",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:47:00.000Z",
+              "arrivalAt": "2026-11-28T12:48:10.000Z",
+              "distanceMeters": 97,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 20,
+              "routeAccuracy": null
+            }
+          ],
+          "findings": []
+        },
+        {
+          "id": "8ba19bba-f7fa-485e-ae5f-d9a94fe52f2b",
+          "modes": [
+            "WALK",
+            "TROLLEYBUS",
+            "WALK",
+            "TROLLEYBUS",
+            "WALK"
+          ],
+          "transitModes": [
+            "TROLLEYBUS",
+            "TROLLEYBUS"
+          ],
+          "departureAt": "2026-11-28T12:00:00.000Z",
+          "arrivalAt": "2026-11-28T12:55:03.000Z",
+          "transfers": 1,
+          "priceStatus": "ESTIMATED",
+          "totalPriceMinor": 6000,
+          "strategy": "BALANCED",
+          "recommendedStrategies": [
+            "BALANCED",
+            "FASTEST",
+            "CHEAPEST"
+          ],
+          "strategyRanks": {
+            "BALANCED": 3,
+            "FASTEST": 4,
+            "CHEAPEST": 3
+          },
+          "walkLegs": 3,
+          "walkWithGeometry": 3,
+          "estimatedWalkWithGeometry": 0,
+          "transitWithoutGeometry": 0,
+          "legs": [
+            {
+              "id": "1b34838f-662e-4f59-a232-d20d74d9ffa1",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:00:00.000Z",
+              "arrivalAt": "2026-11-28T12:03:35.000Z",
+              "distanceMeters": 298,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 68,
+              "routeAccuracy": null
+            },
+            {
+              "id": "a33e25ba-d9bd-4f29-b59a-adc0bf98f933",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "6",
+              "departureAt": "2026-11-28T12:07:00.000Z",
+              "arrivalAt": "2026-11-28T12:23:00.000Z",
+              "distanceMeters": 3601,
+              "priceMinor": 3000,
+              "priceStatus": "ESTIMATED",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 21,
+              "routeAccuracy": null
+            },
+            {
+              "id": "3802ff60-0849-4d79-9d6c-3edffffad1d5",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:23:00.000Z",
+              "arrivalAt": "2026-11-28T12:23:34.000Z",
+              "distanceMeters": 46,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 5,
+              "routeAccuracy": null
+            },
+            {
+              "id": "3580147b-b6d4-4a8f-a60a-82262eef0662",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "33",
+              "departureAt": "2026-11-28T12:33:00.000Z",
+              "arrivalAt": "2026-11-28T12:48:00.000Z",
+              "distanceMeters": 3178,
+              "priceMinor": 3000,
+              "priceStatus": "ESTIMATED",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 19,
+              "routeAccuracy": null
+            },
+            {
+              "id": "e1e1ffd6-24f9-4ab1-a8e1-eb554e76d2bf",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:48:00.000Z",
+              "arrivalAt": "2026-11-28T12:55:03.000Z",
+              "distanceMeters": 588,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 57,
+              "routeAccuracy": null
+            }
+          ],
+          "findings": []
+        },
+        {
+          "id": "64b1ef25-dd16-454f-bd16-b92a8b8fa26b",
+          "modes": [
+            "WALK",
+            "TROLLEYBUS",
+            "WALK",
+            "BUS",
+            "WALK"
+          ],
+          "transitModes": [
+            "TROLLEYBUS",
+            "BUS"
+          ],
+          "departureAt": "2026-11-28T12:00:00.000Z",
+          "arrivalAt": "2026-11-28T12:54:45.000Z",
+          "transfers": 1,
+          "priceStatus": "UNKNOWN",
+          "totalPriceMinor": null,
+          "strategy": "BALANCED",
+          "recommendedStrategies": [
+            "BALANCED",
+            "FASTEST"
+          ],
+          "strategyRanks": {
+            "BALANCED": 4,
+            "FASTEST": 3
+          },
+          "walkLegs": 3,
+          "walkWithGeometry": 3,
+          "estimatedWalkWithGeometry": 0,
+          "transitWithoutGeometry": 0,
+          "legs": [
+            {
+              "id": "e2a22dea-b5d2-44c1-89fd-08f67ffcc1fb",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:00:00.000Z",
+              "arrivalAt": "2026-11-28T12:03:42.000Z",
+              "distanceMeters": 308,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 75,
+              "routeAccuracy": null
+            },
+            {
+              "id": "8691b288-5de2-4386-b32b-3b75e4d21473",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "16",
+              "departureAt": "2026-11-28T12:04:00.000Z",
+              "arrivalAt": "2026-11-28T12:20:00.000Z",
+              "distanceMeters": 3555,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 26,
+              "routeAccuracy": null
+            },
+            {
+              "id": "eb8f5219-7215-4902-b658-764bbad643f3",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:20:00.000Z",
+              "arrivalAt": "2026-11-28T12:20:11.000Z",
+              "distanceMeters": 15,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 2,
+              "routeAccuracy": null
+            },
+            {
+              "id": "bc248ef0-900d-4ca7-b11b-18ed429f415a",
+              "mode": "BUS",
+              "transportType": "bus_unspecified",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "33тр",
+              "departureAt": "2026-11-28T12:35:00.000Z",
+              "arrivalAt": "2026-11-28T12:48:00.000Z",
+              "distanceMeters": 3004,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 13,
+              "routeAccuracy": null
+            },
+            {
+              "id": "93daf0da-b7f4-40e2-8a93-09b4916f4ea5",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:48:00.000Z",
+              "arrivalAt": "2026-11-28T12:54:45.000Z",
+              "distanceMeters": 563,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 58,
+              "routeAccuracy": null
+            }
+          ],
+          "findings": []
+        },
+        {
+          "id": "a1c0a666-bdc6-4df9-af73-f0f58abfd375",
+          "modes": [
+            "WALK",
+            "TROLLEYBUS",
+            "WALK",
+            "BUS",
+            "WALK",
+            "TROLLEYBUS",
+            "WALK",
+            "TROLLEYBUS",
+            "WALK"
+          ],
+          "transitModes": [
+            "TROLLEYBUS",
+            "BUS",
+            "TROLLEYBUS",
+            "TROLLEYBUS"
+          ],
+          "departureAt": "2026-11-28T12:00:00.000Z",
+          "arrivalAt": "2026-11-28T13:57:51.000Z",
+          "transfers": 3,
+          "priceStatus": "UNKNOWN",
+          "totalPriceMinor": null,
+          "strategy": "BALANCED",
+          "recommendedStrategies": [
+            "BALANCED",
+            "FASTEST"
+          ],
+          "strategyRanks": {
+            "BALANCED": 5,
+            "FASTEST": 5
+          },
+          "walkLegs": 5,
+          "walkWithGeometry": 5,
+          "estimatedWalkWithGeometry": 0,
+          "transitWithoutGeometry": 0,
+          "legs": [
+            {
+              "id": "ad0dbd3e-c124-4935-a463-f75cb960d766",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:00:00.000Z",
+              "arrivalAt": "2026-11-28T12:03:42.000Z",
+              "distanceMeters": 308,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 75,
+              "routeAccuracy": null
+            },
+            {
+              "id": "11aee5e9-cdcd-43b3-9ffc-e546a68531d4",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "16",
+              "departureAt": "2026-11-28T12:04:00.000Z",
+              "arrivalAt": "2026-11-28T12:20:00.000Z",
+              "distanceMeters": 3555,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 26,
+              "routeAccuracy": null
+            },
+            {
+              "id": "5a254ff3-7da4-475b-817b-666ad76fc19e",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:20:00.000Z",
+              "arrivalAt": "2026-11-28T12:20:11.000Z",
+              "distanceMeters": 15,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 2,
+              "routeAccuracy": null
+            },
+            {
+              "id": "fd7265d3-dc88-454c-9144-31713257ef1c",
+              "mode": "BUS",
+              "transportType": "bus_unspecified",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "33тр",
+              "departureAt": "2026-11-28T12:35:00.000Z",
+              "arrivalAt": "2026-11-28T12:48:00.000Z",
+              "distanceMeters": 3004,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 13,
+              "routeAccuracy": null
+            },
+            {
+              "id": "68eb0013-efe0-4ca8-9b0d-f4fc1aa715fd",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T12:48:00.000Z",
+              "arrivalAt": "2026-11-28T12:48:24.000Z",
+              "distanceMeters": 33,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 5,
+              "routeAccuracy": null
+            },
+            {
+              "id": "95ed4aab-62a4-47f6-8e6a-8e2aafe67647",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "9к",
+              "departureAt": "2026-11-28T13:02:00.000Z",
+              "arrivalAt": "2026-11-28T13:20:00.000Z",
+              "distanceMeters": 3615,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 13,
+              "routeAccuracy": null
+            },
+            {
+              "id": "c602382a-ccd1-4418-a0ad-7cc9585bbaa6",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T13:20:00.000Z",
+              "arrivalAt": "2026-11-28T13:21:14.000Z",
+              "distanceMeters": 102,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 15,
+              "routeAccuracy": null
+            },
+            {
+              "id": "756a4de4-a403-4129-a6a8-238061241817",
+              "mode": "TROLLEYBUS",
+              "transportType": "trolleybus",
+              "source": "gtfs-static",
+              "providerName": "Київпастранс — розклад (GTFS)",
+              "routeName": "14",
+              "departureAt": "2026-11-28T13:42:00.000Z",
+              "arrivalAt": "2026-11-28T13:57:00.000Z",
+              "distanceMeters": 2990,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "SCHEDULED",
+              "geometryPoints": 21,
+              "routeAccuracy": null
+            },
+            {
+              "id": "e0cb999f-e6a9-4126-b536-ef18a0176a25",
+              "mode": "WALK",
+              "source": "osrm-foot-route",
+              "departureAt": "2026-11-28T13:57:00.000Z",
+              "arrivalAt": "2026-11-28T13:57:51.000Z",
+              "distanceMeters": 70,
+              "priceMinor": null,
+              "priceStatus": "UNKNOWN",
+              "liveStatus": "UNVERIFIED",
+              "geometryPoints": 17,
+              "routeAccuracy": null
+            }
+          ],
+          "findings": []
+        }
+      ],
       "findings": []
     },
     {
-      "id": "urban:lviv-oblast:center-station",
+      "id": "urban:lviv-oblast:center-alternate",
       "status": "nonempty",
       "http": 200,
       "input": {
@@ -2097,9 +2606,9 @@
         "lviv-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:35.116Z",
-      "completedAt": "2026-11-28T01:28:45.909Z",
-      "wallMs": 10794,
+      "startedAt": "2026-11-28T01:43:23.036Z",
+      "completedAt": "2026-11-28T01:43:31.468Z",
+      "wallMs": 8432,
       "candidateCount": 51,
       "returnedCount": 4,
       "paretoCount": 5,
@@ -2142,7 +2651,7 @@
       "candidateGenerationTruncated": true,
       "itineraries": [
         {
-          "id": "ff172df0-f22d-4056-a4ec-57fc70583557",
+          "id": "cd110ede-31cd-4448-a4c5-1cc6df2034ea",
           "modes": [
             "WALK",
             "RAIL",
@@ -2173,7 +2682,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "c8f6d40b-bd29-4e88-a7a1-8419e4521575",
+              "id": "4f94a7b4-90df-41b8-b27f-7899a6a879ca",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -2186,7 +2695,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b575fc16-c759-449a-b040-a11f80c1058e",
+              "id": "b48a392e-9d47-4fcc-ae3c-6e0482711c15",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2202,7 +2711,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "bf5452bd-882e-482c-b9df-8899608d6b49",
+              "id": "e8935df6-a15e-49db-8adc-de58dc280898",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2218,7 +2727,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b5abe7f6-fb8d-4a06-ae6a-b62f2dd6f8cc",
+              "id": "b489b6b3-3da1-428b-b6e2-9a99a002b7f2",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-29T03:45:00.000Z",
@@ -2234,7 +2743,7 @@
           "findings": []
         },
         {
-          "id": "507799a6-6d0c-47a1-bdaa-a138c181dd3f",
+          "id": "8eb691be-19b5-49f8-9011-8502867fd1d1",
           "modes": [
             "WALK",
             "BUS",
@@ -2271,7 +2780,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "6b974ede-f2d9-44c0-b2d3-c7dd59135863",
+              "id": "7382fc44-a027-4342-ab33-fb64eea56301",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -2284,7 +2793,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "a108115b-ac3e-466b-bbee-7bb6fb8fe527",
+              "id": "2ff20cac-1aee-483f-a3a1-65c8fb28bf7c",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -2300,7 +2809,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "7eacd346-56b4-4712-9ecb-218b78f437bb",
+              "id": "8668d6f1-fcce-471d-be98-916a4f372b5e",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:32:00.000Z",
@@ -2313,7 +2822,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "507771e4-fd8e-4b84-89df-5f208c580e94",
+              "id": "3beaa847-f11e-4ffc-aa13-e95e86c16780",
               "mode": "TRAM",
               "transportType": "tram",
               "source": "gtfs-static",
@@ -2329,7 +2838,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "2051d5f0-3c19-4af2-82df-b96409c21b3d",
+              "id": "10b5f7f2-2170-497b-8205-f69f936cdada",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T13:02:00.000Z",
@@ -2342,7 +2851,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "9030c74f-c8e2-4e73-b85d-c5cc5333656b",
+              "id": "1028ca19-0545-4e7c-8088-f693cdaf11b4",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2358,7 +2867,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b56af9ef-e3bd-458e-b032-e3127e5661cc",
+              "id": "c559dc74-f123-49b3-bd2e-988731eff350",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2374,7 +2883,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "11907b17-4548-4c28-8ab1-639d31d152f0",
+              "id": "cffdda8b-8a52-49cb-bfcb-303e35a87aaf",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-29T03:45:00.000Z",
@@ -2390,7 +2899,7 @@
           "findings": []
         },
         {
-          "id": "54b4e431-24f7-4bb2-8717-5473486b0dd2",
+          "id": "baae51dc-a3f4-4243-97f3-3bf572822287",
           "modes": [
             "WALK",
             "BUS",
@@ -2427,7 +2936,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "9b86c9a4-5cd4-4b36-ab42-4b8a5adee7f3",
+              "id": "3df85ccc-b685-4c31-adbe-d134d275c479",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -2440,7 +2949,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "efe2572f-4cea-4546-ac1b-be675e8cdd9d",
+              "id": "c31b1e03-fc54-4a76-8069-3e40df35b9a2",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -2456,7 +2965,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "a2420198-4284-45f2-8723-68464b69da28",
+              "id": "66d8c061-9c74-4ab1-a858-307669a86724",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:48:00.000Z",
@@ -2469,7 +2978,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "ffed36d1-7c06-4828-a164-cfdba99ce73c",
+              "id": "f9bf8442-e9e1-48a0-8ea6-6feed22f6e38",
               "mode": "TRAM",
               "transportType": "tram",
               "source": "gtfs-static",
@@ -2485,7 +2994,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "ddd7c0ae-00fe-4797-8a79-46808804a5e9",
+              "id": "300635ef-dc11-4664-b6ad-6fc1ca36b1b2",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T13:02:00.000Z",
@@ -2498,7 +3007,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "7110e8dc-227b-441b-9c6d-da13a53716b5",
+              "id": "f2232be8-ee79-400d-b6c9-4f1574e1aaba",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2514,7 +3023,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "434e4415-0abd-49ce-9397-b68dd94c663e",
+              "id": "8db9a553-1dd9-43f5-b9ad-e960bf02865f",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2530,7 +3039,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "d041e3c5-7660-498e-a1aa-01ae840f9fc3",
+              "id": "49e0012c-39b5-4e2f-987b-fb263c6a6e31",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-29T03:45:00.000Z",
@@ -2546,7 +3055,7 @@
           "findings": []
         },
         {
-          "id": "b795f5c5-33f2-41a4-8e52-433ab1395490",
+          "id": "cdd94158-e118-4377-ba7e-461cb4d132e4",
           "modes": [
             "WALK",
             "BUS",
@@ -2586,7 +3095,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "a18ec2f3-e3c5-4a56-a8dd-46ad3a922c00",
+              "id": "6e2e66cf-d6a5-4402-8dfe-4d0d07498d52",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -2599,7 +3108,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "a2bba8b7-c8a3-45d4-b128-2926f80e9298",
+              "id": "307a9814-3b03-4ac5-9d67-8a40ec245340",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -2615,7 +3124,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "08c5dd92-674b-4f99-b7d1-b3c18d2dc748",
+              "id": "c5aefd07-1aa0-4a5f-8bfd-0a277913c068",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:30:00.000Z",
@@ -2628,7 +3137,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "02d6603e-ad93-4257-b2fe-02c743e8bce6",
+              "id": "24a32302-4787-4550-bf22-c0263516445a",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -2644,7 +3153,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "d1e2755c-3e28-4937-a5a4-23ad8abaf45f",
+              "id": "824ef88b-7d2e-4da8-8b28-1d93f87af0bb",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:48:00.000Z",
@@ -2657,7 +3166,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "0c192101-b7ad-4821-97cb-6aeaaf548816",
+              "id": "5923cf8f-621e-41d5-8fa7-b89e86edb8ba",
               "mode": "TRAM",
               "transportType": "tram",
               "source": "gtfs-static",
@@ -2673,7 +3182,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b89c0ae1-6675-4c03-ada3-952876fc89ba",
+              "id": "86bc0f71-f004-4a74-9454-148547a5f56a",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T13:02:00.000Z",
@@ -2686,7 +3195,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "2d6b5a33-d45d-4027-8e6e-ecac5ae3b16c",
+              "id": "e18c5733-7c2c-49a6-8987-011e250aff62",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2702,7 +3211,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "9bc54491-c2ab-499d-ad3d-8eb618c3c617",
+              "id": "9699f7cc-d000-403e-aa3c-f25a038dae50",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -2718,7 +3227,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "75edaa20-a010-4a97-8f6e-516194117eac",
+              "id": "1ebb3a24-d32f-4834-bc05-1451c2e7ab62",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-29T03:45:00.000Z",
@@ -2791,9 +3300,9 @@
         "vinnytsia-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:45.913Z",
-      "completedAt": "2026-11-28T01:28:45.931Z",
-      "wallMs": 18,
+      "startedAt": "2026-11-28T01:43:31.473Z",
+      "completedAt": "2026-11-28T01:43:31.516Z",
+      "wallMs": 43,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -2839,7 +3348,7 @@
       "findings": []
     },
     {
-      "id": "urban:dnipropetrovsk-oblast:center-station",
+      "id": "urban:dnipropetrovsk-oblast:center-alternate",
       "status": "empty",
       "http": 200,
       "input": {
@@ -2893,9 +3402,9 @@
         "dnipropetrovsk-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:45.936Z",
-      "completedAt": "2026-11-28T01:28:45.957Z",
-      "wallMs": 21,
+      "startedAt": "2026-11-28T01:43:31.523Z",
+      "completedAt": "2026-11-28T01:43:31.540Z",
+      "wallMs": 18,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -2926,6 +3435,111 @@
       ],
       "providerErrors": [
         "Київське метро: Київські джерела станцій, геометрії, розкладу або пересадок не зареєстровані чи вимкнені"
+      ],
+      "gtfsTruncation": {
+        "stopSelection": false,
+        "candidateGraph": false,
+        "searchBudget": false,
+        "searchStepLimit": false,
+        "candidatePoolLimit": false,
+        "candidateSampling": false,
+        "responsePage": false
+      },
+      "candidateGenerationTruncated": false,
+      "itineraries": [],
+      "findings": []
+    },
+    {
+      "id": "urban:kharkiv-oblast:center-station",
+      "status": "empty",
+      "http": 200,
+      "input": {
+        "origin": {
+          "name": "Харків, Харківська область",
+          "coordinates": [
+            36.2310146,
+            49.9923181
+          ],
+          "providerId": "r:3154746"
+        },
+        "destination": {
+          "name": "Харків-Пасажирський (канонічний static hub)",
+          "coordinates": [
+            36.205,
+            49.988
+          ],
+          "providerId": "hub_kharkiv",
+          "confidence": "STATIC_HUB_NOT_FEED_STOP",
+          "source": "server/mobility/ukraineTransitGraph.ts:153"
+        },
+        "departureAt": "2026-11-28T12:00:00.000Z",
+        "passengers": 1,
+        "strategy": "BALANCED",
+        "preferences": {
+          "allowBicycle": true,
+          "allowBus": true,
+          "allowCarsharing": true,
+          "allowCommunity": true,
+          "allowMinibus": true,
+          "allowPublicTransport": true,
+          "allowRail": true,
+          "allowScooter": true,
+          "allowTaxi": true,
+          "allowTransfer": true,
+          "allowedTransportTypes": [
+            "bus",
+            "marshrutka",
+            "trolleybus",
+            "tram",
+            "metro",
+            "carpool",
+            "taxi",
+            "train",
+            "bike",
+            "scooter",
+            "carsharing",
+            "transfer"
+          ]
+        }
+      },
+      "regionIds": [
+        "kharkiv-oblast"
+      ],
+      "selectedModes": null,
+      "startedAt": "2026-11-28T01:43:31.545Z",
+      "completedAt": "2026-11-28T01:43:31.564Z",
+      "wallMs": 19,
+      "candidateCount": 0,
+      "returnedCount": 0,
+      "paretoCount": 0,
+      "availableStrategies": [
+        "BALANCED",
+        "FASTEST"
+      ],
+      "partial": true,
+      "partialReasons": [
+        "provider_error",
+        "unsupported_preference",
+        "no_stop_within_walking_distance"
+      ],
+      "blockedProviders": [
+        "transportType:bus:no-routed-provider-in-corridor",
+        "transportType:marshrutka:no-routed-provider-in-corridor",
+        "transportType:trolleybus:no-routed-provider-in-corridor",
+        "transportType:tram:no-routed-provider-in-corridor",
+        "transportType:metro:no-routed-provider-in-corridor",
+        "transportType:carpool:no-routed-provider-in-corridor",
+        "transportType:taxi:no-routed-provider-in-corridor",
+        "transportType:bike:no-routed-provider-in-corridor",
+        "transportType:scooter:no-routed-provider-in-corridor",
+        "transportType:carsharing:no-routed-provider-in-corridor",
+        "transportType:transfer:no-routed-provider-in-corridor",
+        "door-to-door-walking:no-foot-graph-covers-origin-and-destination",
+        "walking-transfers-between-unmatched-stops",
+        "community-intermediate-pickup:requires-explicit-driver-approved-stop"
+      ],
+      "providerErrors": [
+        "Немає налаштованої пішохідної мережі для цих точок; пішохідний варіант не перевірено."
       ],
       "gtfsTruncation": {
         "stopSelection": false,
@@ -2999,9 +3613,9 @@
         "odesa-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:45.987Z",
-      "completedAt": "2026-11-28T01:28:46.006Z",
-      "wallMs": 19,
+      "startedAt": "2026-11-28T01:43:31.568Z",
+      "completedAt": "2026-11-28T01:43:31.579Z",
+      "wallMs": 11,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -3105,9 +3719,9 @@
         "ivano-frankivsk-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:46.007Z",
-      "completedAt": "2026-11-28T01:28:46.170Z",
-      "wallMs": 163,
+      "startedAt": "2026-11-28T01:43:31.583Z",
+      "completedAt": "2026-11-28T01:43:31.649Z",
+      "wallMs": 66,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -3209,9 +3823,9 @@
         "rivne-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:46.171Z",
-      "completedAt": "2026-11-28T01:28:46.699Z",
-      "wallMs": 529,
+      "startedAt": "2026-11-28T01:43:31.653Z",
+      "completedAt": "2026-11-28T01:43:31.683Z",
+      "wallMs": 29,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -3314,9 +3928,9 @@
         "zakarpattia-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:46.700Z",
-      "completedAt": "2026-11-28T01:28:52.866Z",
-      "wallMs": 6165,
+      "startedAt": "2026-11-28T01:43:31.686Z",
+      "completedAt": "2026-11-28T01:43:36.671Z",
+      "wallMs": 4985,
       "candidateCount": 100,
       "returnedCount": 12,
       "paretoCount": 12,
@@ -3361,7 +3975,7 @@
       "candidateGenerationTruncated": true,
       "itineraries": [
         {
-          "id": "39f514c1-9dc5-43a4-9f15-06848b2f283b",
+          "id": "af94fcdf-3b3f-4a25-a72c-02d08e154fa5",
           "modes": [
             "WALK",
             "BUS",
@@ -3390,7 +4004,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "c35e670d-3396-4593-901a-6aee902ddfe2",
+              "id": "60dad070-3077-4a09-b109-e9650307018b",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3403,7 +4017,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "43db27d6-3631-4766-a0a1-9e56292a0731",
+              "id": "bf61b877-77f1-4e23-a9f8-03b59a8ef24c",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3419,7 +4033,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "f88e3c46-3ac9-4a36-a0a1-4be2b5016d51",
+              "id": "4ae93dff-4cc3-43ae-a2e1-e39a064f0d64",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:04:00.000Z",
@@ -3435,7 +4049,7 @@
           "findings": []
         },
         {
-          "id": "ae0a817f-279b-4f06-ac79-fcb807daa5de",
+          "id": "9cb62a91-b937-4cb3-b91b-015772a3c3d3",
           "modes": [
             "WALK",
             "BUS",
@@ -3464,7 +4078,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "8ca55af0-261d-420e-a72d-8bebe8a76251",
+              "id": "0c6b0f0a-e5be-49c1-83f7-6807580ad758",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3477,7 +4091,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "fe62ce52-9348-4ced-9e7c-25fded02cd66",
+              "id": "e67e7928-1d45-4a5a-86ec-2d07a3edb4a1",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3493,7 +4107,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "21d08678-3d29-4b80-b9b1-bcb77b25545a",
+              "id": "ed539891-f829-45a0-a6d5-aae5f8324a2b",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:04:00.000Z",
@@ -3509,7 +4123,7 @@
           "findings": []
         },
         {
-          "id": "7e6db9f5-2937-4d93-be3c-fcde80cb962b",
+          "id": "e169954a-68b4-4d2f-a199-18bb0da53a15",
           "modes": [
             "WALK",
             "BUS",
@@ -3538,7 +4152,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "a682fa1a-cb68-4291-8434-4d1b4a61462a",
+              "id": "a5f3c473-4450-4062-8d83-002b191e7a0f",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3551,7 +4165,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "43fcbe50-e8cd-4e73-886f-bcbe1c635bce",
+              "id": "08394ded-5f4c-463e-a421-d8db3885b28a",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3567,7 +4181,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "975a88d1-84ac-4e6d-9c95-62ada37855a1",
+              "id": "c202d51d-ccc8-42a5-84d9-3590ecfd6134",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:13:00.000Z",
@@ -3583,7 +4197,7 @@
           "findings": []
         },
         {
-          "id": "73c5976c-cee5-4069-9d35-adace1b0db8c",
+          "id": "5a001e2b-63ab-45ac-81e6-364557a47fd4",
           "modes": [
             "WALK",
             "BUS",
@@ -3612,7 +4226,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "531c48d4-4491-4655-b7c3-da9aec3b8fbd",
+              "id": "dec13b27-f581-4c0d-ada8-65580d5dbb49",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3625,7 +4239,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "ecb87e82-eccb-4352-b71f-f9a2e5ad4146",
+              "id": "0d852b60-0ce5-42d9-b08c-cb04a9d3b34f",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3641,7 +4255,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "6f3cf8dc-fac7-4e91-89b6-769e5baf29b1",
+              "id": "2703a6ef-1458-43d5-bc33-d35520524766",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:13:00.000Z",
@@ -3657,7 +4271,7 @@
           "findings": []
         },
         {
-          "id": "d22b3115-9861-4f8d-b992-7bfa4823133a",
+          "id": "ef1981c7-6b4e-4d1a-90b4-d00e7c0a6ab8",
           "modes": [
             "WALK",
             "BUS",
@@ -3686,7 +4300,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "bd40d052-3a08-4be1-9ffc-ee66fda2bc17",
+              "id": "7cba6846-7ac4-486b-bc4e-4e4ae34b0694",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3699,7 +4313,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "bf70503a-ceaf-424e-bdac-6b48cf759c57",
+              "id": "baaaa625-8f4c-4cdd-92ec-bbced86807ba",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3715,7 +4329,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b991b91a-faea-487c-a8e4-5a6c7d01918d",
+              "id": "bfb9ea45-199d-4593-bd1e-a74e662d42b0",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:14:00.000Z",
@@ -3731,7 +4345,7 @@
           "findings": []
         },
         {
-          "id": "74724094-9aec-4c9c-ba08-b25f31d4b906",
+          "id": "1e56b0fe-db59-4af6-afbb-f2c38fc2f3c8",
           "modes": [
             "WALK",
             "BUS",
@@ -3760,7 +4374,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "bc36e27f-e3de-489f-890c-2f8f9d225d9f",
+              "id": "2eacf4b6-e0bf-4de8-926e-e30ba5605415",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3773,7 +4387,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "6c00aada-15c5-45bd-9c13-7094d4b6b046",
+              "id": "0ef0d01c-e8e1-488e-bf6f-effbff812cd4",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3789,7 +4403,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "7bd1f574-f3ec-4f37-9bfd-609fe95b0ff9",
+              "id": "acb2cf72-3f17-4fd4-b3fa-e84747a43ed1",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:14:00.000Z",
@@ -3805,7 +4419,7 @@
           "findings": []
         },
         {
-          "id": "5e34c331-a435-468c-b124-b79611f35e06",
+          "id": "b1ff38b9-6696-482d-9e59-2bf4ee5d2b43",
           "modes": [
             "WALK",
             "BUS",
@@ -3834,7 +4448,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "774aad1c-152a-4147-b1ed-40c125be3b66",
+              "id": "d792f92f-8419-4476-b23b-23e03cc864b2",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3847,7 +4461,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "5a99b381-a45a-4952-8610-f8cfaf892607",
+              "id": "26a54aa8-ee74-405c-9f18-f2510dd2ec3f",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3863,7 +4477,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "00d681f4-17a9-4ae0-aece-51ac63960e6d",
+              "id": "3b5eb252-85a5-4dcd-b2df-3d830cdbd52f",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:19:00.000Z",
@@ -3879,7 +4493,7 @@
           "findings": []
         },
         {
-          "id": "c53f080c-6ce8-4a7e-8fe3-2bb8cb99f2b8",
+          "id": "ba026519-9531-47d6-8a27-bf4a33df135d",
           "modes": [
             "WALK",
             "BUS",
@@ -3908,7 +4522,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "c5d14214-2ee2-47fc-8e1a-ea73569262f7",
+              "id": "8d512021-6aef-4e10-bcea-cd402a258fe5",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3921,7 +4535,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "cbeec4a2-42a7-4102-b061-59cf2d57457d",
+              "id": "a919d948-5d20-4a47-8566-72625b15b61a",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -3937,7 +4551,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "8935543f-d30f-4c1e-bf41-1a018f18705e",
+              "id": "8f53b4f6-1c1d-4e11-b133-43d4e25a0f7e",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:19:00.000Z",
@@ -3953,7 +4567,7 @@
           "findings": []
         },
         {
-          "id": "024a1e56-39b5-41ab-a079-e9e971f4121b",
+          "id": "4ae8e1a9-aec8-4d75-802e-7e09a0066d62",
           "modes": [
             "WALK",
             "BUS",
@@ -3982,7 +4596,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "8bb223a0-03ad-4cee-932b-5d29692e8b07",
+              "id": "a7864a45-f71d-42dd-b304-38de7c6d79fc",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -3995,7 +4609,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "8ac202d2-ae7d-4d4c-8f39-4dab33a36aa6",
+              "id": "33af4aa2-2a1d-4c03-976d-478a31f9e183",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4011,7 +4625,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "a728772f-2105-4c2e-8f6f-56a5eab0c3a8",
+              "id": "c05ea22c-3c37-4085-a472-f982fd700b47",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:25:00.000Z",
@@ -4027,7 +4641,7 @@
           "findings": []
         },
         {
-          "id": "1d445877-0659-4f01-b1f3-b73cf4036de4",
+          "id": "4815630f-9dcd-4767-8f34-c4f153de7c4c",
           "modes": [
             "WALK",
             "BUS",
@@ -4056,7 +4670,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "a734bf73-18c5-43b6-b1ef-49f81eeefa23",
+              "id": "e592ac44-bbe0-4402-94d7-d4776ab81ea8",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -4069,7 +4683,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "b9fd7ece-3585-419a-9fb4-ca99a390521f",
+              "id": "1cd8b949-ac6a-4747-b91e-1dc24378f069",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4085,7 +4699,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "348d63f0-13ed-4bac-974c-c4341a030a3a",
+              "id": "5d3f5347-161f-4dd0-b7f0-7cd54c52a8f2",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:25:00.000Z",
@@ -4101,7 +4715,7 @@
           "findings": []
         },
         {
-          "id": "4dcddd3a-3cc3-4267-b4ba-bc460bd2a48c",
+          "id": "0f09acb4-775b-4618-a9fb-2bd7cdb7c553",
           "modes": [
             "WALK",
             "BUS",
@@ -4133,7 +4747,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "6018e982-8133-4c64-84a5-57e881a450e9",
+              "id": "3d0b9884-2cae-45bf-a48d-abcd419aea0c",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -4146,7 +4760,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "e8535480-647e-4059-98da-fa16ce15fc70",
+              "id": "da93f6d4-f4a4-4c69-b4c3-3a6cb1036695",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4162,7 +4776,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "1b90cc61-513c-452e-b7e4-06f84243a3b8",
+              "id": "10ff2a65-420b-44c7-8d0e-de45a2b0fdba",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:15:00.000Z",
@@ -4175,7 +4789,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "e5bee6fa-cabe-4f17-b28a-2d88362d9264",
+              "id": "e270532e-2bf7-4376-8b02-c665e8f42cd1",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4191,7 +4805,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "82427b0c-d29b-4920-b19a-612a57c56c85",
+              "id": "6259921c-1911-4663-af39-0303264d120d",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:22:00.000Z",
@@ -4207,7 +4821,7 @@
           "findings": []
         },
         {
-          "id": "23aed219-eb46-4035-99c5-1cca955554c0",
+          "id": "1b736693-75a4-4366-9a6d-313dd6e266d2",
           "modes": [
             "WALK",
             "BUS",
@@ -4239,7 +4853,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "742552a1-98d5-4418-a9fa-f86f8f540840",
+              "id": "12970b0b-c4fb-4296-8f33-3efff6d202ee",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -4252,7 +4866,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "3eddb424-f185-47ec-9589-abf91ac2c67e",
+              "id": "73fe90d8-ec35-42cd-8f82-caf2789a9a1a",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4268,7 +4882,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "538076ca-eb92-46ba-9ecb-2b8a16ba1ae1",
+              "id": "767592b4-d8be-4c35-8392-1fa1958c5318",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:15:00.000Z",
@@ -4281,7 +4895,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "54b34718-1ff1-4145-83af-a93138dc3dd1",
+              "id": "714fb1fc-970c-44df-bf27-5d0a1c31dfb1",
               "mode": "BUS",
               "transportType": "bus_unspecified",
               "source": "gtfs-static",
@@ -4297,7 +4911,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "1f96c159-4daf-4fbb-b85e-6858b7188395",
+              "id": "d1e1c72d-0812-422b-a607-5df3ab88ff06",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:22:00.000Z",
@@ -4374,9 +4988,9 @@
         "khmelnytskyi-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:52.867Z",
-      "completedAt": "2026-11-28T01:28:52.962Z",
-      "wallMs": 94,
+      "startedAt": "2026-11-28T01:43:36.676Z",
+      "completedAt": "2026-11-28T01:43:36.749Z",
+      "wallMs": 73,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -4480,9 +5094,9 @@
         "kyiv-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:52.964Z",
-      "completedAt": "2026-11-28T01:28:53.033Z",
-      "wallMs": 69,
+      "startedAt": "2026-11-28T01:43:36.753Z",
+      "completedAt": "2026-11-28T01:43:36.800Z",
+      "wallMs": 47,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -4585,9 +5199,9 @@
         "poltava-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.034Z",
-      "completedAt": "2026-11-28T01:28:53.046Z",
-      "wallMs": 12,
+      "startedAt": "2026-11-28T01:43:36.804Z",
+      "completedAt": "2026-11-28T01:43:36.819Z",
+      "wallMs": 15,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -4688,9 +5302,9 @@
         "sumy-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.048Z",
-      "completedAt": "2026-11-28T01:28:53.070Z",
-      "wallMs": 22,
+      "startedAt": "2026-11-28T01:43:36.823Z",
+      "completedAt": "2026-11-28T01:43:36.850Z",
+      "wallMs": 27,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -4794,9 +5408,9 @@
         "kirovohrad-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.071Z",
-      "completedAt": "2026-11-28T01:28:53.100Z",
-      "wallMs": 29,
+      "startedAt": "2026-11-28T01:43:36.853Z",
+      "completedAt": "2026-11-28T01:43:36.878Z",
+      "wallMs": 25,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -4899,9 +5513,9 @@
         "zaporizhzhia-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.101Z",
-      "completedAt": "2026-11-28T01:28:53.110Z",
-      "wallMs": 8,
+      "startedAt": "2026-11-28T01:43:36.883Z",
+      "completedAt": "2026-11-28T01:43:36.892Z",
+      "wallMs": 9,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5003,9 +5617,9 @@
         "volyn-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.111Z",
-      "completedAt": "2026-11-28T01:28:53.120Z",
-      "wallMs": 9,
+      "startedAt": "2026-11-28T01:43:36.896Z",
+      "completedAt": "2026-11-28T01:43:36.959Z",
+      "wallMs": 63,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5110,9 +5724,9 @@
         "zhytomyr-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.121Z",
-      "completedAt": "2026-11-28T01:28:53.130Z",
-      "wallMs": 8,
+      "startedAt": "2026-11-28T01:43:36.965Z",
+      "completedAt": "2026-11-28T01:43:36.976Z",
+      "wallMs": 10,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5217,8 +5831,8 @@
         "ternopil-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.131Z",
-      "completedAt": "2026-11-28T01:28:53.140Z",
+      "startedAt": "2026-11-28T01:43:36.980Z",
+      "completedAt": "2026-11-28T01:43:36.990Z",
       "wallMs": 10,
       "candidateCount": 0,
       "returnedCount": 0,
@@ -5322,8 +5936,8 @@
         "chernihiv-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.141Z",
-      "completedAt": "2026-11-28T01:28:53.150Z",
+      "startedAt": "2026-11-28T01:43:36.994Z",
+      "completedAt": "2026-11-28T01:43:37.003Z",
       "wallMs": 9,
       "candidateCount": 0,
       "returnedCount": 0,
@@ -5429,9 +6043,9 @@
         "cherkasy-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.151Z",
-      "completedAt": "2026-11-28T01:28:53.158Z",
-      "wallMs": 7,
+      "startedAt": "2026-11-28T01:43:37.007Z",
+      "completedAt": "2026-11-28T01:43:37.018Z",
+      "wallMs": 11,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5535,8 +6149,8 @@
         "chernivtsi-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.159Z",
-      "completedAt": "2026-11-28T01:28:53.174Z",
+      "startedAt": "2026-11-28T01:43:37.026Z",
+      "completedAt": "2026-11-28T01:43:37.040Z",
       "wallMs": 14,
       "candidateCount": 0,
       "returnedCount": 0,
@@ -5640,9 +6254,9 @@
         "mykolaiv-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.175Z",
-      "completedAt": "2026-11-28T01:28:53.183Z",
-      "wallMs": 8,
+      "startedAt": "2026-11-28T01:43:37.044Z",
+      "completedAt": "2026-11-28T01:43:37.053Z",
+      "wallMs": 9,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5685,7 +6299,7 @@
       "findings": []
     },
     {
-      "id": "urban:donetsk-oblast:center-station",
+      "id": "urban:donetsk-oblast:center-alternate",
       "status": "empty",
       "http": 200,
       "input": {
@@ -5739,9 +6353,9 @@
         "donetsk-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.184Z",
-      "completedAt": "2026-11-28T01:28:53.191Z",
-      "wallMs": 6,
+      "startedAt": "2026-11-28T01:43:37.057Z",
+      "completedAt": "2026-11-28T01:43:37.065Z",
+      "wallMs": 8,
       "candidateCount": 0,
       "returnedCount": 0,
       "paretoCount": 0,
@@ -5788,7 +6402,7 @@
       "findings": []
     },
     {
-      "id": "urban:luhansk-oblast:center-station",
+      "id": "urban:luhansk-oblast:center-alternate",
       "status": "empty",
       "http": 200,
       "input": {
@@ -5842,8 +6456,8 @@
         "luhansk-oblast"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:28:53.192Z",
-      "completedAt": "2026-11-28T01:28:53.199Z",
+      "startedAt": "2026-11-28T01:43:37.068Z",
+      "completedAt": "2026-11-28T01:43:37.075Z",
       "wallMs": 7,
       "candidateCount": 0,
       "returnedCount": 0,
@@ -5874,111 +6488,6 @@
         "community-intermediate-pickup:requires-explicit-driver-approved-stop"
       ],
       "providerErrors": [],
-      "gtfsTruncation": {
-        "stopSelection": false,
-        "candidateGraph": false,
-        "searchBudget": false,
-        "searchStepLimit": false,
-        "candidatePoolLimit": false,
-        "candidateSampling": false,
-        "responsePage": false
-      },
-      "candidateGenerationTruncated": false,
-      "itineraries": [],
-      "findings": []
-    },
-    {
-      "id": "urban:kharkiv-oblast:center-station",
-      "status": "empty",
-      "http": 200,
-      "input": {
-        "origin": {
-          "name": "Харків, Харківська область",
-          "coordinates": [
-            36.2310146,
-            49.9923181
-          ],
-          "providerId": "r:3154746"
-        },
-        "destination": {
-          "name": "Харків-Пасажирський (канонічний static hub)",
-          "coordinates": [
-            36.205,
-            49.988
-          ],
-          "providerId": "hub_kharkiv",
-          "confidence": "STATIC_HUB_NOT_FEED_STOP",
-          "source": "server/mobility/ukraineTransitGraph.ts:153"
-        },
-        "departureAt": "2026-11-28T12:00:00.000Z",
-        "passengers": 1,
-        "strategy": "BALANCED",
-        "preferences": {
-          "allowBicycle": true,
-          "allowBus": true,
-          "allowCarsharing": true,
-          "allowCommunity": true,
-          "allowMinibus": true,
-          "allowPublicTransport": true,
-          "allowRail": true,
-          "allowScooter": true,
-          "allowTaxi": true,
-          "allowTransfer": true,
-          "allowedTransportTypes": [
-            "bus",
-            "marshrutka",
-            "trolleybus",
-            "tram",
-            "metro",
-            "carpool",
-            "taxi",
-            "train",
-            "bike",
-            "scooter",
-            "carsharing",
-            "transfer"
-          ]
-        }
-      },
-      "regionIds": [
-        "kharkiv-oblast"
-      ],
-      "selectedModes": null,
-      "startedAt": "2026-11-28T01:31:31.627Z",
-      "completedAt": "2026-11-28T01:31:32.407Z",
-      "wallMs": 780,
-      "candidateCount": 0,
-      "returnedCount": 0,
-      "paretoCount": 0,
-      "availableStrategies": [
-        "BALANCED",
-        "FASTEST"
-      ],
-      "partial": true,
-      "partialReasons": [
-        "provider_error",
-        "unsupported_preference",
-        "no_stop_within_walking_distance"
-      ],
-      "blockedProviders": [
-        "transportType:bus:no-routed-provider-in-corridor",
-        "transportType:marshrutka:no-routed-provider-in-corridor",
-        "transportType:trolleybus:no-routed-provider-in-corridor",
-        "transportType:tram:no-routed-provider-in-corridor",
-        "transportType:metro:no-routed-provider-in-corridor",
-        "transportType:carpool:no-routed-provider-in-corridor",
-        "transportType:taxi:no-routed-provider-in-corridor",
-        "transportType:bike:no-routed-provider-in-corridor",
-        "transportType:scooter:no-routed-provider-in-corridor",
-        "transportType:carsharing:no-routed-provider-in-corridor",
-        "transportType:transfer:no-routed-provider-in-corridor",
-        "door-to-door-walking:no-foot-graph-covers-origin-and-destination",
-        "walking-transfers-between-unmatched-stops",
-        "community-intermediate-pickup:requires-explicit-driver-approved-stop"
-      ],
-      "providerErrors": [
-        "Немає налаштованої пішохідної мережі для цих точок; пішохідний варіант не перевірено."
-      ],
       "gtfsTruncation": {
         "stopSelection": false,
         "candidateGraph": false,
@@ -16786,9 +17295,9 @@
         "kyiv"
       ],
       "selectedModes": null,
-      "startedAt": "2026-11-28T01:31:32.410Z",
-      "completedAt": "2026-11-28T01:31:34.369Z",
-      "wallMs": 1958,
+      "startedAt": "2026-11-28T01:43:37.079Z",
+      "completedAt": "2026-11-28T01:43:39.072Z",
+      "wallMs": 1993,
       "candidateCount": 100,
       "returnedCount": 3,
       "paretoCount": 1,
@@ -16831,7 +17340,7 @@
       "candidateGenerationTruncated": true,
       "itineraries": [
         {
-          "id": "1d0fbb51-21d5-43bf-acf6-93ec7eba3e20",
+          "id": "900a00e2-0e4a-4185-8ba4-35a2efb4e908",
           "modes": [
             "WALK",
             "RAIL",
@@ -16860,7 +17369,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "719e8c05-f21e-4531-95d8-e9b5570c82d9",
+              "id": "fccef39f-c2c7-4d74-91da-50da132bf65b",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -16873,7 +17382,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "a2304158-d853-452d-ae58-86e870a12002",
+              "id": "e25ba175-d5b8-4100-a9cc-1c644f604b91",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -16889,7 +17398,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "5eedf649-047b-4d88-b610-e27a91d79f45",
+              "id": "38b8f9ff-b492-46aa-8bd7-e523a95537e3",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T17:32:00.000Z",
@@ -16905,7 +17414,7 @@
           "findings": []
         },
         {
-          "id": "4ebf513f-b506-419c-acb3-c45ed0519041",
+          "id": "5644af54-b1b8-4010-8090-240ee0e56907",
           "modes": [
             "WALK",
             "RAIL",
@@ -16934,7 +17443,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "8b024715-cbe1-4175-81d0-d2d63abfe270",
+              "id": "15a1e365-763b-47b0-9f06-f4fb88889d66",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -16947,7 +17456,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "6ae4516c-07a7-4b8e-ae56-00c7e51b2f80",
+              "id": "39da45e7-d1bf-4dcb-8d3b-52f5273ad89c",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -16963,7 +17472,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "6f9ce2a4-dfa6-4f84-b007-265066d04820",
+              "id": "415fcb8e-c0a7-4140-9568-0aa15c4f883c",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T19:17:00.000Z",
@@ -16979,7 +17488,7 @@
           "findings": []
         },
         {
-          "id": "b68a1fba-7076-491c-bb19-d04d57c93197",
+          "id": "cd43a83b-4d31-4584-8be7-0f34c146cfb7",
           "modes": [
             "WALK",
             "RAIL",
@@ -17008,7 +17517,7 @@
           "transitWithoutGeometry": 0,
           "legs": [
             {
-              "id": "1882b7e5-ba0f-43f9-ada8-bfaa893e772e",
+              "id": "6b738dbe-0525-4ac8-9c4d-e5ce7049b0b4",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T12:00:00.000Z",
@@ -17021,7 +17530,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "f08daf30-35b5-4f61-bc1d-cac157006da7",
+              "id": "e20e8ae5-aa91-4d83-87fd-ec633ba05a70",
               "mode": "RAIL",
               "transportType": "train",
               "source": "gtfs-static",
@@ -17037,7 +17546,7 @@
               "routeAccuracy": null
             },
             {
-              "id": "f84aa711-7788-4fa9-9a7c-f03260c1341f",
+              "id": "e901216b-effb-4fb8-93eb-884728dcf841",
               "mode": "WALK",
               "source": "walking-grid-estimate",
               "departureAt": "2026-11-28T19:36:00.000Z",
@@ -30280,10 +30789,10 @@
         "error": {
           "code": "invalid_journey_search",
           "message": "allowedTransportTypes must select at least one transport type",
-          "requestId": "c6649733-6f51-4546-8ac9-6fd2f18ecc7f"
+          "requestId": "b0cb2f8d-23c8-41df-ad37-a3f67fe5792b"
         }
       },
-      "wallMs": 6
+      "wallMs": 5
     },
     {
       "id": "invalid-coordinates",
@@ -30342,10 +30851,10 @@
         "error": {
           "code": "invalid_journey_search",
           "message": "origin coordinates must be valid WGS84 longitude and latitude",
-          "requestId": "23c09b8e-1a68-463e-aaac-5292df1db417"
+          "requestId": "9b62b754-8b63-416e-b833-1169be44eb6a"
         }
       },
-      "wallMs": 3
+      "wallMs": 2
     }
   ],
   "summary": {
@@ -30387,19 +30896,19 @@
       "sevastopol"
     ],
     "urbanAttemptedUnits": 24,
-    "urbanNonemptyUnits": 2,
+    "urbanNonemptyUnits": 3,
     "geocodedNodeUnits": 10,
     "fallbackNodeUnits": 17,
     "intercityCorridors": 23,
     "modeControls": 36,
     "strategyControls": 5,
     "searchRequests": 91,
-    "nonemptyResponses": 37,
-    "emptyResponses": 52,
+    "nonemptyResponses": 38,
+    "emptyResponses": 51,
     "errorResponses": 0,
     "negativeControlsPassed": 2,
     "negativeControlsFailed": 0,
-    "witnesses": 183,
+    "witnesses": 188,
     "findings": [],
     "observedTransitModes": [
       "BUS",
@@ -30409,7 +30918,7 @@
     ],
     "maxTransfers": 4,
     "runtimeStable": true,
-    "tokenRenewals": 0
+    "tokenRenewals": 1
   },
   "limitations": [
     "No nationwide completeness proof.",
@@ -30463,6 +30972,37 @@
         "strategy:kyiv-lviv:CUSTOM"
       ],
       "treatment": "EXCLUDED_FROM_COVERAGE_AND_RERUN_WITH_PREVIOUSLY_VERIFIED_KYIV_STATION"
+    },
+    {
+      "detectedAt": "2026-11-28T01:43:20.434Z",
+      "cause": "URBAN_DESTINATION_SEMANTICS_REVALIDATED_STATION_PREFERRED",
+      "replacedRequestIds": [
+        "urban:kyiv:center-station",
+        "urban:lviv-oblast:center-station",
+        "urban:vinnytsia-oblast:center-station",
+        "urban:dnipropetrovsk-oblast:center-station",
+        "urban:odesa-oblast:center-station",
+        "urban:ivano-frankivsk-oblast:center-station",
+        "urban:rivne-oblast:center-station",
+        "urban:zakarpattia-oblast:center-station",
+        "urban:khmelnytskyi-oblast:center-station",
+        "urban:kyiv-oblast:center-station",
+        "urban:poltava-oblast:center-station",
+        "urban:sumy-oblast:center-station",
+        "urban:kirovohrad-oblast:center-station",
+        "urban:zaporizhzhia-oblast:center-station",
+        "urban:volyn-oblast:center-station",
+        "urban:zhytomyr-oblast:center-station",
+        "urban:ternopil-oblast:center-station",
+        "urban:chernihiv-oblast:center-station",
+        "urban:cherkasy-oblast:center-station",
+        "urban:chernivtsi-oblast:center-station",
+        "urban:mykolaiv-oblast:center-station",
+        "urban:donetsk-oblast:center-station",
+        "urban:luhansk-oblast:center-station",
+        "urban:kharkiv-oblast:center-station"
+      ],
+      "treatment": "EXCLUDED_PRIOR_URBAN_RECORDS_AND_RERUN_WITH_STATION_WHEN_AVAILABLE"
     }
   ]
 }
